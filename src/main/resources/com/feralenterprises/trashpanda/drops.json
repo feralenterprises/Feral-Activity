@@ -1,0 +1,3016 @@
+{
+ "source": "OSRS Wiki drop tables, transcribed for Trash Panda; see each encounter's wiki URL",
+ "encounters": [
+  {
+   "boss": "Vorkath",
+   "encounter": "Vorkath",
+   "wiki": "https://oldschool.runescape.wiki/w/Vorkath",
+   "readDate": "2026-10-31/11-01",
+   "note": "Tertiary items have one roll per kill.",
+   "drops": [
+    {
+     "id": 22111,
+     "name": "Dragonbone necklace",
+     "num": 1,
+     "den": 1000,
+     "group": "t:22111",
+     "rolls": 1
+    },
+    {
+     "id": 22106,
+     "name": "Jar of decay",
+     "num": 1,
+     "den": 3000,
+     "group": "t:22106",
+     "rolls": 1
+    },
+    {
+     "id": 21992,
+     "name": "Vorki",
+     "num": 1,
+     "den": 3000,
+     "group": "t:21992",
+     "rolls": 1
+    },
+    {
+     "id": 11286,
+     "name": "Draconic visage",
+     "num": 1,
+     "den": 5000,
+     "group": "t:11286",
+     "rolls": 1
+    },
+    {
+     "id": 22006,
+     "name": "Skeletal visage",
+     "num": 1,
+     "den": 5000,
+     "group": "t:22006",
+     "rolls": 1
+    }
+   ],
+   "notModelled": [
+    "Vorkath's head 1/50: always received on the 50th kill"
+   ]
+  },
+  {
+   "boss": "Zulrah",
+   "encounter": "Zulrah",
+   "wiki": "https://oldschool.runescape.wiki/w/Zulrah",
+   "readDate": "2026-11-07",
+   "note": "Two main rolls per kill; jar and pet roll once each. Mutagen rates use the exact Wiki formula, not its rounded 1/13,107 display.",
+   "drops": [
+    {
+     "id": 12922,
+     "name": "Tanzanite fang",
+     "num": 1,
+     "den": 1024,
+     "group": "unique",
+     "rolls": 2
+    },
+    {
+     "id": 12932,
+     "name": "Magic fang",
+     "num": 1,
+     "den": 1024,
+     "group": "unique",
+     "rolls": 2
+    },
+    {
+     "id": 12927,
+     "name": "Serpentine visage",
+     "num": 1,
+     "den": 1024,
+     "group": "unique",
+     "rolls": 2
+    },
+    {
+     "id": 6571,
+     "name": "Uncut onyx",
+     "num": 1,
+     "den": 1024,
+     "group": "unique",
+     "rolls": 2
+    },
+    {
+     "id": 13200,
+     "name": "Tanzanite mutagen",
+     "num": 1,
+     "den": 13107.36,
+     "group": "unique",
+     "rolls": 2
+    },
+    {
+     "id": 13201,
+     "name": "Magma mutagen",
+     "num": 1,
+     "den": 13107.36,
+     "group": "unique",
+     "rolls": 2
+    },
+    {
+     "id": 12936,
+     "name": "Jar of swamp",
+     "num": 1,
+     "den": 3000,
+     "group": "t:12936",
+     "rolls": 1
+    },
+    {
+     "id": 12921,
+     "name": "Pet snakeling",
+     "num": 1,
+     "den": 4000,
+     "group": "t:12921",
+     "rolls": 1
+    }
+   ]
+  },
+  {
+   "boss": "Scurrius",
+   "encounter": "Scurrius",
+   "wiki": "https://oldschool.runescape.wiki/w/Scurrius",
+   "readDate": "2026-11-14",
+   "note": "Spine can appear on MVP and non-MVP tables; only one player may receive it per kill. Pet roll requires MVP.",
+   "drops": [
+    {
+     "id": 28798,
+     "name": "Scurrius' spine",
+     "num": 1,
+     "den": 33,
+     "group": "t:28798",
+     "rolls": 1,
+     "condition": "Only one player may receive a spine per kill"
+    },
+    {
+     "id": 10977,
+     "name": "Curved bone",
+     "num": 1,
+     "den": 5012.5,
+     "group": "t:10977",
+     "rolls": 1,
+     "condition": "MVP/solo only"
+    },
+    {
+     "id": 28801,
+     "name": "Scurry",
+     "num": 1,
+     "den": 3000,
+     "group": "t:28801",
+     "rolls": 1,
+     "condition": "MVP/solo only"
+    }
+   ]
+  },
+  {
+   "boss": "Giant Mole",
+   "encounter": "Giant Mole",
+   "wiki": "https://oldschool.runescape.wiki/w/Giant_Mole",
+   "readDate": "2026-10-31/11-01",
+   "drops": [
+    {
+     "id": 12646,
+     "name": "Baby mole",
+     "num": 1,
+     "den": 3000,
+     "group": "t:12646",
+     "rolls": 1
+    },
+    {
+     "id": 10977,
+     "name": "Curved bone",
+     "num": 1,
+     "den": 5012.5,
+     "group": "t:10977",
+     "rolls": 1
+    }
+   ]
+  },
+  {
+   "boss": "Sarachnis",
+   "encounter": "Sarachnis",
+   "wiki": "https://oldschool.runescape.wiki/w/Sarachnis",
+   "readDate": "2026-10-31/11-01",
+   "drops": [
+    {
+     "id": 23528,
+     "name": "Sarachnis cudgel",
+     "num": 1,
+     "den": 384,
+     "group": "pre-roll",
+     "rolls": 1
+    },
+    {
+     "id": 23525,
+     "name": "Jar of eyes",
+     "num": 1,
+     "den": 2000,
+     "group": "t:23525",
+     "rolls": 1
+    },
+    {
+     "id": 23495,
+     "name": "Sraracha",
+     "num": 1,
+     "den": 3000,
+     "group": "t:23495",
+     "rolls": 1
+    }
+   ],
+   "notModelled": [
+    "Tattered pages 1/5: you receive the page you own fewest of"
+   ]
+  },
+  {
+   "boss": "Phantom Muspah",
+   "encounter": "Phantom Muspah",
+   "wiki": "https://oldschool.runescape.wiki/w/Phantom_Muspah",
+   "readDate": "2026-10-31/11-01",
+   "note": "If a Venator shard is received no other drop is given.",
+   "drops": [
+    {
+     "id": 27614,
+     "name": "Venator shard",
+     "num": 1,
+     "den": 100,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 27627,
+     "name": "Ancient icon",
+     "num": 2,
+     "den": 100,
+     "group": "unique",
+     "rolls": 1
+    }
+   ],
+   "gaps": [
+    "Pet (Muphin) rate not present in the Drops text read on 2026-10-31/11-01: not offered"
+   ]
+  },
+  {
+   "boss": "Grotesque Guardians",
+   "encounter": "Grotesque Guardians",
+   "wiki": "https://oldschool.runescape.wiki/w/Grotesque_Guardians",
+   "readDate": "2026-12-16",
+   "note": "Two rolls per kill including uniques; tertiaries roll once. Slayer task only.",
+   "drops": [
+    {
+     "id": 4153,
+     "name": "Granite maul",
+     "num": 1,
+     "den": 250,
+     "group": "main",
+     "rolls": 2
+    },
+    {
+     "id": 21736,
+     "name": "Granite gloves",
+     "num": 1,
+     "den": 500,
+     "group": "main",
+     "rolls": 2
+    },
+    {
+     "id": 21739,
+     "name": "Granite ring",
+     "num": 1,
+     "den": 500,
+     "group": "main",
+     "rolls": 2
+    },
+    {
+     "id": 21742,
+     "name": "Granite hammer",
+     "num": 1,
+     "den": 750,
+     "group": "main",
+     "rolls": 2
+    },
+    {
+     "id": 21730,
+     "name": "Black tourmaline core",
+     "num": 1,
+     "den": 1000,
+     "group": "main",
+     "rolls": 2
+    },
+    {
+     "id": 21748,
+     "name": "Noon",
+     "num": 1,
+     "den": 3000,
+     "group": "t:21748",
+     "rolls": 1
+    },
+    {
+     "id": 21745,
+     "name": "Jar of stone",
+     "num": 1,
+     "den": 5000,
+     "group": "t:21745",
+     "rolls": 1
+    }
+   ]
+  },
+  {
+   "boss": "Dagannoth Kings",
+   "encounter": "Dagannoth Rex",
+   "wiki": "https://oldschool.runescape.wiki/w/Dagannoth_Rex",
+   "readDate": "2026-10-31/11-01",
+   "drops": [
+    {
+     "id": 6737,
+     "name": "Berserker ring",
+     "num": 1,
+     "den": 128,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 6735,
+     "name": "Warrior ring",
+     "num": 1,
+     "den": 128,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 12645,
+     "name": "Pet dagannoth rex",
+     "num": 1,
+     "den": 5000,
+     "group": "t:12645",
+     "rolls": 1
+    }
+   ]
+  },
+  {
+   "boss": "Dagannoth Kings",
+   "encounter": "Dagannoth Prime",
+   "wiki": "https://oldschool.runescape.wiki/w/Dagannoth_Prime",
+   "readDate": "2026-10-31/11-01",
+   "drops": [
+    {
+     "id": 6731,
+     "name": "Seers ring",
+     "num": 1,
+     "den": 128,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 6562,
+     "name": "Mud battlestaff",
+     "num": 1,
+     "den": 128,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 12644,
+     "name": "Pet dagannoth prime",
+     "num": 1,
+     "den": 5000,
+     "group": "t:12644",
+     "rolls": 1
+    }
+   ]
+  },
+  {
+   "boss": "Dagannoth Kings",
+   "encounter": "Dagannoth Supreme",
+   "wiki": "https://oldschool.runescape.wiki/w/Dagannoth_Supreme",
+   "readDate": "2026-10-31/11-01",
+   "drops": [
+    {
+     "id": 6733,
+     "name": "Archers ring",
+     "num": 1,
+     "den": 128,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 6724,
+     "name": "Seercull",
+     "num": 1,
+     "den": 128,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 12643,
+     "name": "Pet dagannoth supreme",
+     "num": 1,
+     "den": 5000,
+     "group": "t:12643",
+     "rolls": 1
+    }
+   ]
+  },
+  {
+   "boss": "Amoxliatl",
+   "encounter": "Amoxliatl",
+   "wiki": "https://oldschool.runescape.wiki/w/Amoxliatl",
+   "readDate": "2026-10-31/11-01",
+   "note": "The displayed drop rates represent one kill.",
+   "drops": [
+    {
+     "id": 29889,
+     "name": "Glacial temotli",
+     "num": 1,
+     "den": 100,
+     "group": "t:29889",
+     "rolls": 1
+    },
+    {
+     "id": 30154,
+     "name": "Moxi",
+     "num": 1,
+     "den": 3000,
+     "group": "t:30154",
+     "rolls": 1
+    }
+   ]
+  },
+  {
+   "boss": "Hueycoatl",
+   "encounter": "Hueycoatl",
+   "wiki": "https://oldschool.runescape.wiki/w/The_Hueycoatl",
+   "readDate": "2026-10-31/11-01",
+   "note": "Unique and pet chances are scaled by personal contribution; rates shown are the full-contribution base.",
+   "drops": [
+    {
+     "id": 30070,
+     "name": "Dragon hunter wand",
+     "num": 1,
+     "den": 105,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 30066,
+     "name": "Tome of earth (empty)",
+     "num": 1,
+     "den": 90,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 30085,
+     "name": "Hueycoatl hide",
+     "num": 11,
+     "den": 315,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 30152,
+     "name": "Huberte",
+     "num": 1,
+     "den": 400,
+     "group": "t:30152",
+     "rolls": 1,
+     "condition": "Scaled by personal contribution"
+    }
+   ]
+  },
+  {
+   "boss": "Brutus",
+   "encounter": "Brutus",
+   "wiki": "https://oldschool.runescape.wiki/w/Brutus",
+   "readDate": "2026-12-16",
+   "drops": [
+    {
+     "id": 33101,
+     "name": "Mooleta",
+     "num": 5,
+     "den": 150,
+     "group": "pre-roll",
+     "rolls": 1
+    },
+    {
+     "id": 33091,
+     "name": "Bottomless milk bucket (empty)",
+     "num": 4,
+     "den": 150,
+     "group": "pre-roll",
+     "rolls": 1
+    },
+    {
+     "id": 33093,
+     "name": "Cow slippers",
+     "num": 1,
+     "den": 150,
+     "group": "pre-roll",
+     "rolls": 1
+    },
+    {
+     "id": 33124,
+     "name": "Beef",
+     "num": 1,
+     "den": 1000,
+     "group": "t:33124",
+     "rolls": 1
+    }
+   ]
+  },
+  {
+   "boss": "Kalphite Queen",
+   "encounter": "Kalphite Queen",
+   "wiki": "https://oldschool.runescape.wiki/w/Kalphite_Queen",
+   "readDate": "2026-10-31/11-01",
+   "drops": [
+    {
+     "id": 7981,
+     "name": "Kq head",
+     "num": 1,
+     "den": 128,
+     "group": "t:7981",
+     "rolls": 1
+    },
+    {
+     "id": 3140,
+     "name": "Dragon chainbody",
+     "num": 1,
+     "den": 128,
+     "group": "t:3140",
+     "rolls": 1
+    },
+    {
+     "id": 7158,
+     "name": "Dragon 2h sword",
+     "num": 1,
+     "den": 256,
+     "group": "t:7158",
+     "rolls": 1
+    },
+    {
+     "id": 11920,
+     "name": "Dragon pickaxe",
+     "num": 1,
+     "den": 400,
+     "group": "t:11920",
+     "rolls": 1
+    },
+    {
+     "id": 12885,
+     "name": "Jar of sand",
+     "num": 1,
+     "den": 2000,
+     "group": "t:12885",
+     "rolls": 1
+    },
+    {
+     "id": 12647,
+     "name": "Kalphite princess",
+     "num": 1,
+     "den": 3000,
+     "group": "t:12647",
+     "rolls": 1
+    }
+   ],
+   "notModelled": [
+    "Kq head (tattered): always on the 256th kill, once"
+   ]
+  },
+  {
+   "boss": "Corporeal Beast",
+   "encounter": "Corporeal Beast",
+   "wiki": "https://oldschool.runescape.wiki/w/Corporeal_Beast",
+   "readDate": "2026-10-31/11-01",
+   "note": "One main-table roll; the sigil table is reached at 1/585 from it.",
+   "drops": [
+    {
+     "id": 12823,
+     "name": "Spectral sigil",
+     "num": 1,
+     "den": 1365,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 12827,
+     "name": "Arcane sigil",
+     "num": 1,
+     "den": 1365,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 12819,
+     "name": "Elysian sigil",
+     "num": 1,
+     "den": 4095,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 12829,
+     "name": "Spirit shield",
+     "num": 8,
+     "den": 512,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 12833,
+     "name": "Holy elixir",
+     "num": 3,
+     "den": 512,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 25521,
+     "name": "Jar of spirits",
+     "num": 1,
+     "den": 1000,
+     "group": "t:25521",
+     "rolls": 1
+    },
+    {
+     "id": 12816,
+     "name": "Pet dark core",
+     "num": 1,
+     "den": 5000,
+     "group": "t:12816",
+     "rolls": 1
+    }
+   ]
+  },
+  {
+   "boss": "General Graardor",
+   "encounter": "General Graardor",
+   "wiki": "https://oldschool.runescape.wiki/w/General_Graardor",
+   "readDate": "2026-10-31/11-01",
+   "note": "One main-table roll; uniques are mutually exclusive. Godsword shards 1/762 each.",
+   "drops": [
+    {
+     "id": 11832,
+     "name": "Bandos chestplate",
+     "num": 1,
+     "den": 381,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 11834,
+     "name": "Bandos tassets",
+     "num": 1,
+     "den": 381,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 11836,
+     "name": "Bandos boots",
+     "num": 1,
+     "den": 381,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 11812,
+     "name": "Bandos hilt",
+     "num": 1,
+     "den": 508,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 11818,
+     "name": "Godsword shard 1",
+     "num": 1,
+     "den": 762,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 11820,
+     "name": "Godsword shard 2",
+     "num": 1,
+     "den": 762,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 11822,
+     "name": "Godsword shard 3",
+     "num": 1,
+     "den": 762,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 12650,
+     "name": "Pet general graardor",
+     "num": 1,
+     "den": 5000,
+     "group": "t:12650",
+     "rolls": 1
+    }
+   ]
+  },
+  {
+   "boss": "Kree'arra",
+   "encounter": "Kree'arra",
+   "wiki": "https://oldschool.runescape.wiki/w/Kree'arra",
+   "readDate": "2026-10-31/11-01",
+   "note": "One main-table roll; uniques are mutually exclusive. Godsword shards 1/762 each.",
+   "drops": [
+    {
+     "id": 11826,
+     "name": "Armadyl helmet",
+     "num": 1,
+     "den": 381,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 11828,
+     "name": "Armadyl chestplate",
+     "num": 1,
+     "den": 381,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 11830,
+     "name": "Armadyl chainskirt",
+     "num": 1,
+     "den": 381,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 11810,
+     "name": "Armadyl hilt",
+     "num": 1,
+     "den": 508,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 11818,
+     "name": "Godsword shard 1",
+     "num": 1,
+     "den": 762,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 11820,
+     "name": "Godsword shard 2",
+     "num": 1,
+     "den": 762,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 11822,
+     "name": "Godsword shard 3",
+     "num": 1,
+     "den": 762,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 12649,
+     "name": "Pet kree'arra",
+     "num": 1,
+     "den": 5000,
+     "group": "t:12649",
+     "rolls": 1
+    }
+   ]
+  },
+  {
+   "boss": "Commander Zilyana",
+   "encounter": "Commander Zilyana",
+   "wiki": "https://oldschool.runescape.wiki/w/Commander_Zilyana",
+   "readDate": "2026-10-31/11-01",
+   "note": "One main-table roll; uniques are mutually exclusive. Godsword shards 1/762 each.",
+   "drops": [
+    {
+     "id": 11838,
+     "name": "Saradomin sword",
+     "num": 1,
+     "den": 127,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 13256,
+     "name": "Saradomin's light",
+     "num": 1,
+     "den": 254,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 11785,
+     "name": "Armadyl crossbow",
+     "num": 1,
+     "den": 508,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 11814,
+     "name": "Saradomin hilt",
+     "num": 1,
+     "den": 508,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 11818,
+     "name": "Godsword shard 1",
+     "num": 1,
+     "den": 762,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 11820,
+     "name": "Godsword shard 2",
+     "num": 1,
+     "den": 762,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 11822,
+     "name": "Godsword shard 3",
+     "num": 1,
+     "den": 762,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 12651,
+     "name": "Pet zilyana",
+     "num": 1,
+     "den": 5000,
+     "group": "t:12651",
+     "rolls": 1
+    }
+   ]
+  },
+  {
+   "boss": "K'ril Tsutsaroth",
+   "encounter": "K'ril Tsutsaroth",
+   "wiki": "https://oldschool.runescape.wiki/w/K'ril_Tsutsaroth",
+   "readDate": "2026-10-31/11-01",
+   "note": "One main-table roll; uniques are mutually exclusive. Godsword shards 1/762 each.",
+   "drops": [
+    {
+     "id": 11787,
+     "name": "Steam battlestaff",
+     "num": 1,
+     "den": 127,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 11824,
+     "name": "Zamorakian spear",
+     "num": 1,
+     "den": 127,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 11791,
+     "name": "Staff of the dead",
+     "num": 1,
+     "den": 508,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 11816,
+     "name": "Zamorak hilt",
+     "num": 1,
+     "den": 508,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 11818,
+     "name": "Godsword shard 1",
+     "num": 1,
+     "den": 762,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 11820,
+     "name": "Godsword shard 2",
+     "num": 1,
+     "den": 762,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 11822,
+     "name": "Godsword shard 3",
+     "num": 1,
+     "den": 762,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 12652,
+     "name": "Pet k'ril tsutsaroth",
+     "num": 1,
+     "den": 5000,
+     "group": "t:12652",
+     "rolls": 1
+    }
+   ]
+  },
+  {
+   "boss": "Cerberus",
+   "encounter": "Cerberus",
+   "wiki": "https://oldschool.runescape.wiki/w/Cerberus",
+   "readDate": "2026-10-31/11-01",
+   "note": "1 in 130 chance of the unique table; each crystal/stone 1/520.",
+   "drops": [
+    {
+     "id": 13231,
+     "name": "Primordial crystal",
+     "num": 1,
+     "den": 520,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 13229,
+     "name": "Pegasian crystal",
+     "num": 1,
+     "den": 520,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 13227,
+     "name": "Eternal crystal",
+     "num": 1,
+     "den": 520,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 13233,
+     "name": "Smouldering stone",
+     "num": 1,
+     "den": 520,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 13245,
+     "name": "Jar of souls",
+     "num": 1,
+     "den": 2000,
+     "group": "t:13245",
+     "rolls": 1
+    },
+    {
+     "id": 13247,
+     "name": "Hellpuppy",
+     "num": 1,
+     "den": 3000,
+     "group": "t:13247",
+     "rolls": 1
+    }
+   ]
+  },
+  {
+   "boss": "Alchemical Hydra",
+   "encounter": "Alchemical Hydra",
+   "wiki": "https://oldschool.runescape.wiki/w/Alchemical_Hydra",
+   "readDate": "2026-10-31/11-01",
+   "note": "The first drop can be a unique (~1/87.6 to hit the table); the second is always standard.",
+   "drops": [
+    {
+     "id": 22988,
+     "name": "Hydra tail",
+     "num": 1,
+     "den": 513,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 22983,
+     "name": "Hydra leather",
+     "num": 1,
+     "den": 514,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 22966,
+     "name": "Hydra's claw",
+     "num": 1,
+     "den": 1001,
+     "group": "unique",
+     "rolls": 1
+    }
+   ],
+   "notModelled": [
+    "Hydra's eye/fang/heart 1/181.1: always received in a fixed order, so a specific piece is not a constant rate"
+   ],
+   "gaps": [
+    "Pet (Ikkle hydra): Tertiary section read empty on 2026-10-31/11-01: not offered"
+   ]
+  },
+  {
+   "boss": "Kraken",
+   "encounter": "Kraken",
+   "wiki": "https://oldschool.runescape.wiki/w/Kraken",
+   "readDate": "2026-10-31/11-01",
+   "drops": [
+    {
+     "id": 11905,
+     "name": "Trident of the seas (full)",
+     "num": 1,
+     "den": 512,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 12004,
+     "name": "Kraken tentacle",
+     "num": 1,
+     "den": 400,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 12007,
+     "name": "Jar of dirt",
+     "num": 1,
+     "den": 1000,
+     "group": "t:12007",
+     "rolls": 1
+    },
+    {
+     "id": 12655,
+     "name": "Pet kraken",
+     "num": 1,
+     "den": 3000,
+     "group": "t:12655",
+     "rolls": 1
+    }
+   ]
+  },
+  {
+   "boss": "Thermonuclear smoke devil",
+   "encounter": "Thermonuclear smoke devil",
+   "wiki": "https://oldschool.runescape.wiki/w/Thermonuclear_smoke_devil",
+   "readDate": "2026-10-31/11-01",
+   "drops": [
+    {
+     "id": 12002,
+     "name": "Occult necklace",
+     "num": 1,
+     "den": 350,
+     "group": "pre-roll",
+     "rolls": 1
+    },
+    {
+     "id": 11998,
+     "name": "Smoke battlestaff",
+     "num": 1,
+     "den": 512,
+     "group": "pre-roll",
+     "rolls": 1
+    },
+    {
+     "id": 3140,
+     "name": "Dragon chainbody",
+     "num": 1,
+     "den": 2000,
+     "group": "pre-roll",
+     "rolls": 1
+    },
+    {
+     "id": 25524,
+     "name": "Jar of smoke",
+     "num": 1,
+     "den": 2000,
+     "group": "t:25524",
+     "rolls": 1
+    },
+    {
+     "id": 12648,
+     "name": "Pet smoke devil",
+     "num": 1,
+     "den": 3000,
+     "group": "t:12648",
+     "rolls": 1
+    }
+   ]
+  },
+  {
+   "boss": "Abyssal Sire",
+   "encounter": "Abyssal Sire",
+   "wiki": "https://oldschool.runescape.wiki/w/Abyssal_Sire",
+   "readDate": "2026-12-16",
+   "drops": [
+    {
+     "id": 13273,
+     "name": "Unsired",
+     "num": 1,
+     "den": 100,
+     "group": "pre-roll",
+     "rolls": 1
+    },
+    {
+     "id": 13265,
+     "name": "Abyssal dagger",
+     "num": 26,
+     "den": 128,
+     "group": "offering",
+     "rolls": 1,
+     "condition": "Per Unsired offering. Chance is 26/123 if the pet is removed from the table."
+    },
+    {
+     "id": 13262,
+     "name": "Abyssal orphan",
+     "num": 5,
+     "den": 128,
+     "group": "offering",
+     "rolls": 1,
+     "condition": "Per Unsired offering when eligible for the pet. Ownership and reclaim status affect eligibility."
+    }
+   ],
+   "notModelled": [
+    "Bludgeon pieces, Abyssal dagger and the pet come from offering the Unsired, not from the kill"
+   ]
+  },
+  {
+   "boss": "Araxxor",
+   "encounter": "Araxxor",
+   "wiki": "https://oldschool.runescape.wiki/w/Araxxor",
+   "readDate": "2026-10-31/11-01",
+   "note": "1/150 to roll the unique table from the main drop.",
+   "drops": [
+    {
+     "id": 29799,
+     "name": "Araxyte fang",
+     "num": 1,
+     "den": 600,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 29786,
+     "name": "Jar of venom",
+     "num": 1,
+     "den": 1500,
+     "group": "main",
+     "rolls": 1
+    },
+    {
+     "id": 29836,
+     "name": "Nid",
+     "num": 1,
+     "den": 3000,
+     "group": "t:29836",
+     "rolls": 1,
+     "condition": "Harvest rate; destroying the corpse doubles it to 1/1,500"
+    }
+   ],
+   "notModelled": [
+    "Noxious halberd pieces 1/200 any: no duplicate until a set is complete, so a specific piece is not constant"
+   ]
+  },
+  {
+   "boss": "Duke Sucellus",
+   "encounter": "Duke Sucellus",
+   "wiki": "https://oldschool.runescape.wiki/w/Duke_Sucellus",
+   "readDate": "2026-10-31/11-01",
+   "note": "1/90 unique table per kill; secondary uniques replace normal loot when the unique roll fails, so at most one per kill. Normal (not awakened) rates.",
+   "drops": [
+    {
+     "id": 28276,
+     "name": "Chromium ingot",
+     "num": 3,
+     "den": 720,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 28321,
+     "name": "Eye of the Duke",
+     "num": 1,
+     "den": 720,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 26241,
+     "name": "Virtus mask",
+     "num": 1,
+     "den": 2160,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 26243,
+     "name": "Virtus robe top",
+     "num": 1,
+     "den": 2160,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 26245,
+     "name": "Virtus robe bottom",
+     "num": 1,
+     "den": 2160,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 28334,
+     "name": "Awakener's orb",
+     "num": 1,
+     "den": 48.5,
+     "group": "unique",
+     "rolls": 1
+    }
+   ],
+   "notModelled": [
+    "Magus vestige: invisible-roll progression, not a constant per-kill rate",
+    "Tablet and quartz: rates change with kill count"
+   ],
+   "gaps": [
+    "Pet (Baron): Tertiary not readable on 2026-10-31/11-01: not offered"
+   ]
+  },
+  {
+   "boss": "Vardorvis",
+   "encounter": "Vardorvis",
+   "wiki": "https://oldschool.runescape.wiki/w/Vardorvis",
+   "readDate": "2026-10-31/11-01",
+   "note": "1/136 unique table per kill; secondary uniques replace normal loot when the unique roll fails, so at most one per kill. Normal (not awakened) rates.",
+   "drops": [
+    {
+     "id": 28276,
+     "name": "Chromium ingot",
+     "num": 3,
+     "den": 1088,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 28319,
+     "name": "Executioner's axe head",
+     "num": 1,
+     "den": 1088,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 26241,
+     "name": "Virtus mask",
+     "num": 1,
+     "den": 3264,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 26243,
+     "name": "Virtus robe top",
+     "num": 1,
+     "den": 3264,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 26245,
+     "name": "Virtus robe bottom",
+     "num": 1,
+     "den": 3264,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 28334,
+     "name": "Awakener's orb",
+     "num": 1,
+     "den": 80.6,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 28248,
+     "name": "Butch",
+     "num": 1,
+     "den": 3000,
+     "group": "t:28248",
+     "rolls": 1
+    }
+   ],
+   "notModelled": [
+    "Ultor vestige: invisible-roll progression, not a constant per-kill rate",
+    "Tablet and quartz: rates change with kill count"
+   ]
+  },
+  {
+   "boss": "The Leviathan",
+   "encounter": "The Leviathan",
+   "wiki": "https://oldschool.runescape.wiki/w/The_Leviathan",
+   "readDate": "2026-10-31/11-01",
+   "note": "1/96 unique table per kill; secondary uniques replace normal loot when the unique roll fails, so at most one per kill. Normal (not awakened) rates.",
+   "drops": [
+    {
+     "id": 28276,
+     "name": "Chromium ingot",
+     "num": 3,
+     "den": 768,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 28325,
+     "name": "Leviathan's lure",
+     "num": 1,
+     "den": 768,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 26241,
+     "name": "Virtus mask",
+     "num": 1,
+     "den": 2304,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 26243,
+     "name": "Virtus robe top",
+     "num": 1,
+     "den": 2304,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 26245,
+     "name": "Virtus robe bottom",
+     "num": 1,
+     "den": 2304,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 28334,
+     "name": "Awakener's orb",
+     "num": 1,
+     "den": 53.6,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 28252,
+     "name": "Lil'viathan",
+     "num": 1,
+     "den": 2500,
+     "group": "t:28252",
+     "rolls": 1
+    }
+   ],
+   "notModelled": [
+    "Venator vestige: invisible-roll progression, not a constant per-kill rate",
+    "Tablet and quartz: rates change with kill count"
+   ]
+  },
+  {
+   "boss": "The Whisperer",
+   "encounter": "The Whisperer",
+   "wiki": "https://oldschool.runescape.wiki/w/The_Whisperer",
+   "readDate": "2026-10-31/11-01",
+   "note": "1/64 unique table per kill; secondary uniques replace normal loot when the unique roll fails, so at most one per kill. Normal (not awakened) rates.",
+   "drops": [
+    {
+     "id": 28276,
+     "name": "Chromium ingot",
+     "num": 3,
+     "den": 512,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 28323,
+     "name": "Siren's staff",
+     "num": 1,
+     "den": 512,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 26241,
+     "name": "Virtus mask",
+     "num": 1,
+     "den": 1536,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 26243,
+     "name": "Virtus robe top",
+     "num": 1,
+     "den": 1536,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 26245,
+     "name": "Virtus robe bottom",
+     "num": 1,
+     "den": 1536,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 28334,
+     "name": "Awakener's orb",
+     "num": 1,
+     "den": 34.5,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 28246,
+     "name": "Wisp",
+     "num": 1,
+     "den": 2000,
+     "group": "t:28246",
+     "rolls": 1
+    }
+   ],
+   "notModelled": [
+    "Bellator vestige: invisible-roll progression, not a constant per-kill rate",
+    "Tablet and quartz: rates change with kill count"
+   ]
+  },
+  {
+   "boss": "Royal Titans",
+   "encounter": "Royal Titans",
+   "wiki": "https://oldschool.runescape.wiki/w/Royal_Titans",
+   "readDate": "2026-10-31/11-01",
+   "drops": [
+    {
+     "id": 30622,
+     "name": "Bran",
+     "num": 1,
+     "den": 3000,
+     "group": "t:30622",
+     "rolls": 1,
+     "condition": "Loot rate; sacrificing loot doubles it to 1/1,500"
+    }
+   ],
+   "notModelled": [
+    "Element staff crowns, prayer scrolls and Giantsoul amulet: per-Titan pre-roll that depends on contribution and loot choice"
+   ]
+  },
+  {
+   "boss": "Yama",
+   "encounter": "Yama",
+   "wiki": "https://oldschool.runescape.wiki/w/Yama",
+   "readDate": "2026-10-31/11-01",
+   "note": "Solo rates; Yama rolls each duo player separately and uniques scale with contribution.",
+   "drops": [
+    {
+     "id": 30759,
+     "name": "Soulflame horn",
+     "num": 1,
+     "den": 300,
+     "group": "unique",
+     "rolls": 1,
+     "condition": "Wiki: 1/120 unique roll ? 2/5 horn (solo)"
+    },
+    {
+     "id": 30888,
+     "name": "Yami",
+     "num": 1,
+     "den": 2500,
+     "group": "t:30888",
+     "rolls": 1
+    }
+   ],
+   "notModelled": [
+    "Oathplate armour: Wiki gives 1/120 ? 3/5 for 'a piece' but not a per-piece rate"
+   ]
+  },
+  {
+   "boss": "Phosani's Nightmare",
+   "encounter": "Phosani's Nightmare",
+   "wiki": "https://oldschool.runescape.wiki/w/Phosani's_Nightmare",
+   "readDate": "2026-12-16",
+   "note": "Two unique tables are rolled every kill; both can succeed.",
+   "drops": [
+    {
+     "id": 24422,
+     "name": "Nightmare staff",
+     "num": 69,
+     "den": 35000,
+     "group": "staff",
+     "rolls": 1
+    },
+    {
+     "id": 24419,
+     "name": "Inquisitor's great helm",
+     "num": 1,
+     "den": 700,
+     "group": "staff",
+     "rolls": 1
+    },
+    {
+     "id": 24420,
+     "name": "Inquisitor's hauberk",
+     "num": 1,
+     "den": 700,
+     "group": "staff",
+     "rolls": 1
+    },
+    {
+     "id": 24421,
+     "name": "Inquisitor's plateskirt",
+     "num": 1,
+     "den": 700,
+     "group": "staff",
+     "rolls": 1
+    },
+    {
+     "id": 24417,
+     "name": "Inquisitor's mace",
+     "num": 31,
+     "den": 35000,
+     "group": "staff",
+     "rolls": 1
+    },
+    {
+     "id": 24517,
+     "name": "Eldritch orb",
+     "num": 1,
+     "den": 1600,
+     "group": "orb",
+     "rolls": 1
+    },
+    {
+     "id": 24511,
+     "name": "Harmonised orb",
+     "num": 1,
+     "den": 1600,
+     "group": "orb",
+     "rolls": 1
+    },
+    {
+     "id": 24514,
+     "name": "Volatile orb",
+     "num": 1,
+     "den": 1600,
+     "group": "orb",
+     "rolls": 1
+    },
+    {
+     "id": 25838,
+     "name": "Parasitic egg",
+     "num": 1,
+     "den": 200,
+     "group": "t:25838",
+     "rolls": 1
+    },
+    {
+     "id": 24491,
+     "name": "Little nightmare",
+     "num": 1,
+     "den": 1400,
+     "group": "t:24491",
+     "rolls": 1
+    },
+    {
+     "id": 24495,
+     "name": "Jar of dreams",
+     "num": 1,
+     "den": 4000,
+     "group": "t:24495",
+     "rolls": 1
+    }
+   ],
+   "notModelled": [
+    "Slepey tablet: always on the 25th kill"
+   ]
+  },
+  {
+   "boss": "Skotizo",
+   "encounter": "Skotizo",
+   "wiki": "https://oldschool.runescape.wiki/w/Skotizo",
+   "readDate": "2026-10-31/11-01",
+   "drops": [
+    {
+     "id": 21275,
+     "name": "Dark claw",
+     "num": 1,
+     "den": 25,
+     "group": "t:21275",
+     "rolls": 1
+    },
+    {
+     "id": 21273,
+     "name": "Skotos",
+     "num": 1,
+     "den": 65,
+     "group": "t:21273",
+     "rolls": 1
+    },
+    {
+     "id": 19701,
+     "name": "Jar of darkness",
+     "num": 1,
+     "den": 200,
+     "group": "t:19701",
+     "rolls": 1
+    }
+   ]
+  },
+  {
+   "boss": "Shellbane gryphon",
+   "encounter": "Shellbane gryphon",
+   "wiki": "https://oldschool.runescape.wiki/w/Shellbane_gryphon",
+   "readDate": "2026-10-31/11-01",
+   "drops": [
+    {
+     "id": 31245,
+     "name": "Belle's folly (tarnished)",
+     "num": 1,
+     "den": 75,
+     "group": "pre-roll",
+     "rolls": 1
+    },
+    {
+     "id": 32921,
+     "name": "Jar of feathers",
+     "num": 1,
+     "den": 2000,
+     "group": "t:32921",
+     "rolls": 1
+    },
+    {
+     "id": 31285,
+     "name": "Gull",
+     "num": 1,
+     "den": 3000,
+     "group": "t:31285",
+     "rolls": 1
+    }
+   ]
+  },
+  {
+   "boss": "Deranged archaeologist",
+   "encounter": "Deranged archaeologist",
+   "wiki": "https://oldschool.runescape.wiki/w/Deranged_archaeologist",
+   "readDate": "2026-10-31/11-01",
+   "drops": [
+    {
+     "id": 30895,
+     "name": "Steel ring",
+     "num": 3,
+     "den": 131,
+     "group": "unique",
+     "rolls": 1
+    }
+   ]
+  },
+  {
+   "boss": "Maggot King",
+   "encounter": "Maggot King",
+   "wiki": "https://oldschool.runescape.wiki/w/Maggot_King",
+   "readDate": "2026-10-31/11-01",
+   "note": "Open-stomach option; the take-eggs pet chance is 1/1,502.4 per egg-take.",
+   "drops": [
+    {
+     "id": 33634,
+     "name": "Elder venator fang",
+     "num": 1,
+     "den": 340,
+     "group": "pre-roll",
+     "rolls": 1
+    },
+    {
+     "id": 33631,
+     "name": "Crimson kisten",
+     "num": 1,
+     "den": 520,
+     "group": "pre-roll",
+     "rolls": 1
+    },
+    {
+     "id": 33642,
+     "name": "Maggot marquess",
+     "num": 1,
+     "den": 3500,
+     "group": "t:33642",
+     "rolls": 1,
+     "condition": "Open-stomach option"
+    }
+   ]
+  },
+  {
+   "boss": "Mad Angel",
+   "encounter": "Mad Angel",
+   "wiki": "https://oldschool.runescape.wiki/w/Mad_Angel",
+   "readDate": "2026-10-31/11-01",
+   "drops": [
+    {
+     "id": 34027,
+     "name": "Hallowfell",
+     "num": 1,
+     "den": 127,
+     "group": "pre-roll",
+     "rolls": 1
+    },
+    {
+     "id": 34030,
+     "name": "Jar of light",
+     "num": 1,
+     "den": 1000,
+     "group": "pre-roll",
+     "rolls": 1
+    },
+    {
+     "id": 34042,
+     "name": "Aggy",
+     "num": 1,
+     "den": 2000,
+     "group": "t:34042",
+     "rolls": 1
+    }
+   ]
+  },
+  {
+   "boss": "Hespori",
+   "encounter": "Hespori",
+   "wiki": "https://oldschool.runescape.wiki/w/Hespori",
+   "readDate": "2026-10-31/11-01",
+   "drops": [
+    {
+     "id": 22994,
+     "name": "Bottomless compost bucket",
+     "num": 1,
+     "den": 35,
+     "group": "pre-roll",
+     "rolls": 1
+    }
+   ],
+   "notModelled": [
+    "Tangleroot: rate changes with Farming level"
+   ]
+  },
+  {
+   "boss": "Tormented Demons",
+   "encounter": "Tormented Demons",
+   "wiki": "https://oldschool.runescape.wiki/w/Tormented_Demon",
+   "readDate": "2026-10-31/11-01",
+   "note": "Synapse is rolled first, then the burning claw; at most one per kill.",
+   "drops": [
+    {
+     "id": 29580,
+     "name": "Tormented synapse",
+     "num": 1,
+     "den": 500,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 29574,
+     "name": "Burning claw",
+     "num": 499,
+     "den": 250000,
+     "group": "unique",
+     "rolls": 1
+    }
+   ]
+  },
+  {
+   "boss": "Demonic Gorillas",
+   "encounter": "Demonic Gorillas",
+   "wiki": "https://oldschool.runescape.wiki/w/Demonic_gorilla",
+   "readDate": "2026-10-31/11-01",
+   "note": "5/500 chance of the unique sub-table; at most one per kill.",
+   "drops": [
+    {
+     "id": 19529,
+     "name": "Zenyte shard",
+     "num": 1,
+     "den": 300,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 19592,
+     "name": "Ballista limbs",
+     "num": 1,
+     "den": 500,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 19601,
+     "name": "Ballista spring",
+     "num": 1,
+     "den": 500,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 19586,
+     "name": "Light frame",
+     "num": 1,
+     "den": 750,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 19589,
+     "name": "Heavy frame",
+     "num": 1,
+     "den": 1500,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 19610,
+     "name": "Monkey tail",
+     "num": 1,
+     "den": 1500,
+     "group": "unique",
+     "rolls": 1
+    }
+   ]
+  },
+  {
+   "boss": "Lizardman Shamans",
+   "encounter": "Lizardman Shamans",
+   "wiki": "https://oldschool.runescape.wiki/w/Lizardman_shaman",
+   "readDate": "2026-10-31/11-01",
+   "drops": [
+    {
+     "id": 13576,
+     "name": "Dragon warhammer",
+     "num": 1,
+     "den": 3000,
+     "group": "pre-roll",
+     "rolls": 1
+    }
+   ]
+  },
+  {
+   "boss": "Callisto",
+   "encounter": "Callisto",
+   "wiki": "https://oldschool.runescape.wiki/w/Callisto",
+   "readDate": "2026-10-31/11-01",
+   "note": "Wilderness: PvP/PK risk. Uniques are per kill, at most one per kill; in groups loot is split by damage.",
+   "drops": [
+    {
+     "id": 7158,
+     "name": "Dragon 2h sword",
+     "num": 1,
+     "den": 256,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 11920,
+     "name": "Dragon pickaxe",
+     "num": 1,
+     "den": 256,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 27667,
+     "name": "Claws of Callisto",
+     "num": 1,
+     "den": 196,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 27681,
+     "name": "Voidwaker hilt",
+     "num": 1,
+     "den": 360,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 12603,
+     "name": "Tyrannical ring",
+     "num": 1,
+     "den": 512,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 13178,
+     "name": "Callisto cub",
+     "num": 1,
+     "den": 1500,
+     "group": "t:13178",
+     "rolls": 1,
+     "condition": "Solo rate; the pet roll scales with contribution"
+    }
+   ]
+  },
+  {
+   "boss": "Artio",
+   "encounter": "Artio",
+   "wiki": "https://oldschool.runescape.wiki/w/Artio",
+   "readDate": "2026-10-31/11-01",
+   "note": "Wilderness: PvP/PK risk. Uniques are per kill, at most one per kill.",
+   "drops": [
+    {
+     "id": 7158,
+     "name": "Dragon 2h sword",
+     "num": 1,
+     "den": 358,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 11920,
+     "name": "Dragon pickaxe",
+     "num": 1,
+     "den": 358,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 27667,
+     "name": "Claws of Callisto",
+     "num": 1,
+     "den": 618,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 27681,
+     "name": "Voidwaker hilt",
+     "num": 1,
+     "den": 912,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 12603,
+     "name": "Tyrannical ring",
+     "num": 1,
+     "den": 716,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 13178,
+     "name": "Callisto cub",
+     "num": 1,
+     "den": 2800,
+     "group": "t:13178",
+     "rolls": 1
+    }
+   ]
+  },
+  {
+   "boss": "Venenatis",
+   "encounter": "Venenatis",
+   "wiki": "https://oldschool.runescape.wiki/w/Venenatis",
+   "readDate": "2026-10-31/11-01",
+   "note": "Wilderness: PvP/PK risk. Uniques are per kill, at most one per kill; in groups loot is split by damage.",
+   "drops": [
+    {
+     "id": 7158,
+     "name": "Dragon 2h sword",
+     "num": 1,
+     "den": 256,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 11920,
+     "name": "Dragon pickaxe",
+     "num": 1,
+     "den": 256,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 27670,
+     "name": "Fangs of Venenatis",
+     "num": 1,
+     "den": 196,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 27687,
+     "name": "Voidwaker gem",
+     "num": 1,
+     "den": 360,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 12605,
+     "name": "Treasonous ring",
+     "num": 1,
+     "den": 512,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 13177,
+     "name": "Venenatis spiderling",
+     "num": 1,
+     "den": 1500,
+     "group": "t:13177",
+     "rolls": 1,
+     "condition": "Solo rate; the pet roll scales with contribution"
+    }
+   ]
+  },
+  {
+   "boss": "Spindel",
+   "encounter": "Spindel",
+   "wiki": "https://oldschool.runescape.wiki/w/Spindel",
+   "readDate": "2026-10-31/11-01",
+   "note": "Wilderness: PvP/PK risk. Uniques are per kill, at most one per kill.",
+   "drops": [
+    {
+     "id": 7158,
+     "name": "Dragon 2h sword",
+     "num": 1,
+     "den": 358,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 11920,
+     "name": "Dragon pickaxe",
+     "num": 1,
+     "den": 358,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 27670,
+     "name": "Fangs of Venenatis",
+     "num": 1,
+     "den": 618,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 27687,
+     "name": "Voidwaker gem",
+     "num": 1,
+     "den": 912,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 12605,
+     "name": "Treasonous ring",
+     "num": 1,
+     "den": 716,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 13177,
+     "name": "Venenatis spiderling",
+     "num": 1,
+     "den": 2800,
+     "group": "t:13177",
+     "rolls": 1
+    }
+   ]
+  },
+  {
+   "boss": "Vet'ion",
+   "encounter": "Vet'ion",
+   "wiki": "https://oldschool.runescape.wiki/w/Vet'ion",
+   "readDate": "2026-10-31/11-01",
+   "note": "Wilderness: PvP/PK risk. Uniques are per kill, at most one per kill; in groups loot is split by damage.",
+   "drops": [
+    {
+     "id": 7158,
+     "name": "Dragon 2h sword",
+     "num": 1,
+     "den": 256,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 11920,
+     "name": "Dragon pickaxe",
+     "num": 1,
+     "den": 256,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 27673,
+     "name": "Skull of Vet'ion",
+     "num": 1,
+     "den": 196,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 27684,
+     "name": "Voidwaker blade",
+     "num": 1,
+     "den": 360,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 12601,
+     "name": "Ring of the gods",
+     "num": 1,
+     "den": 512,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 13179,
+     "name": "Vet'ion jr.",
+     "num": 1,
+     "den": 1500,
+     "group": "t:13179",
+     "rolls": 1,
+     "condition": "Solo rate; the pet roll scales with contribution"
+    }
+   ]
+  },
+  {
+   "boss": "Calvar'ion",
+   "encounter": "Calvar'ion",
+   "wiki": "https://oldschool.runescape.wiki/w/Calvar'ion",
+   "readDate": "2026-10-31/11-01",
+   "note": "Wilderness: PvP/PK risk. Uniques are per kill, at most one per kill.",
+   "drops": [
+    {
+     "id": 7158,
+     "name": "Dragon 2h sword",
+     "num": 1,
+     "den": 358,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 11920,
+     "name": "Dragon pickaxe",
+     "num": 1,
+     "den": 358,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 27673,
+     "name": "Skull of Vet'ion",
+     "num": 1,
+     "den": 618,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 27684,
+     "name": "Voidwaker blade",
+     "num": 1,
+     "den": 912,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 12601,
+     "name": "Ring of the gods",
+     "num": 1,
+     "den": 716,
+     "group": "unique",
+     "rolls": 1
+    },
+    {
+     "id": 13179,
+     "name": "Vet'ion jr.",
+     "num": 1,
+     "den": 2800,
+     "group": "t:13179",
+     "rolls": 1
+    }
+   ]
+  },
+  {
+   "boss": "King Black Dragon",
+   "encounter": "King Black Dragon",
+   "wiki": "https://oldschool.runescape.wiki/w/King_Black_Dragon",
+   "readDate": "2026-10-31/11-01",
+   "drops": [
+    {
+     "id": 11920,
+     "name": "Dragon pickaxe",
+     "num": 1,
+     "den": 1000,
+     "group": "pre-roll",
+     "rolls": 1
+    },
+    {
+     "id": 7980,
+     "name": "Kbd heads",
+     "num": 1,
+     "den": 128,
+     "group": "t:7980",
+     "rolls": 1
+    },
+    {
+     "id": 12653,
+     "name": "Prince black dragon",
+     "num": 1,
+     "den": 3000,
+     "group": "t:12653",
+     "rolls": 1
+    },
+    {
+     "id": 11286,
+     "name": "Draconic visage",
+     "num": 1,
+     "den": 5000,
+     "group": "t:11286",
+     "rolls": 1
+    }
+   ]
+  },
+  {
+   "boss": "Chaos Elemental",
+   "encounter": "Chaos Elemental",
+   "wiki": "https://oldschool.runescape.wiki/w/Chaos_Elemental",
+   "readDate": "2026-10-31/11-01",
+   "drops": [
+    {
+     "id": 11920,
+     "name": "Dragon pickaxe",
+     "num": 1,
+     "den": 256,
+     "group": "pre-roll",
+     "rolls": 1
+    },
+    {
+     "id": 11995,
+     "name": "Pet chaos elemental",
+     "num": 1,
+     "den": 300,
+     "group": "t:11995",
+     "rolls": 1
+    }
+   ]
+  },
+  {
+   "boss": "Chaos Fanatic",
+   "encounter": "Chaos Fanatic",
+   "wiki": "https://oldschool.runescape.wiki/w/Chaos_Fanatic",
+   "readDate": "2026-10-31/11-01",
+   "drops": [
+    {
+     "id": 11928,
+     "name": "Odium shard 1",
+     "num": 1,
+     "den": 256,
+     "group": "pre-roll",
+     "rolls": 1
+    },
+    {
+     "id": 11931,
+     "name": "Malediction shard 1",
+     "num": 1,
+     "den": 256,
+     "group": "pre-roll",
+     "rolls": 1
+    },
+    {
+     "id": 11995,
+     "name": "Pet chaos elemental",
+     "num": 1,
+     "den": 1000,
+     "group": "t:11995",
+     "rolls": 1
+    }
+   ]
+  },
+  {
+   "boss": "Crazy archaeologist",
+   "encounter": "Crazy archaeologist",
+   "wiki": "https://oldschool.runescape.wiki/w/Crazy_archaeologist",
+   "readDate": "2026-10-31/11-01",
+   "drops": [
+    {
+     "id": 11929,
+     "name": "Odium shard 2",
+     "num": 1,
+     "den": 256,
+     "group": "pre-roll",
+     "rolls": 1
+    },
+    {
+     "id": 11932,
+     "name": "Malediction shard 2",
+     "num": 1,
+     "den": 256,
+     "group": "pre-roll",
+     "rolls": 1
+    },
+    {
+     "id": 11990,
+     "name": "Fedora",
+     "num": 1,
+     "den": 128,
+     "group": "t:11990",
+     "rolls": 1
+    }
+   ]
+  },
+  {
+   "boss": "Scorpia",
+   "encounter": "Scorpia",
+   "wiki": "https://oldschool.runescape.wiki/w/Scorpia",
+   "readDate": "2026-10-31/11-01",
+   "drops": [
+    {
+     "id": 11930,
+     "name": "Odium shard 3",
+     "num": 1,
+     "den": 256,
+     "group": "pre-roll",
+     "rolls": 1
+    },
+    {
+     "id": 11933,
+     "name": "Malediction shard 3",
+     "num": 1,
+     "den": 256,
+     "group": "pre-roll",
+     "rolls": 1
+    },
+    {
+     "id": 13181,
+     "name": "Scorpia's offspring",
+     "num": 1,
+     "den": 2015.75,
+     "group": "t:13181",
+     "rolls": 1
+    }
+   ]
+  },
+  {
+   "boss": "Obor",
+   "encounter": "Obor",
+   "wiki": "https://oldschool.runescape.wiki/w/Chest_(Obor's_lair)",
+   "readDate": "2026-10-31/11-01",
+   "note": "Loot comes from the chest opened with a giant key after each kill.",
+   "kcUnit": "giant-key chest (once per kill)",
+   "drops": [
+    {
+     "id": 20756,
+     "name": "Hill giant club",
+     "num": 1,
+     "den": 118,
+     "group": "chest",
+     "rolls": 1
+    }
+   ]
+  },
+  {
+   "boss": "Bryophyta",
+   "encounter": "Bryophyta",
+   "wiki": "https://oldschool.runescape.wiki/w/Chest_(Bryophyta's_lair)",
+   "readDate": "2026-10-31/11-01",
+   "note": "Loot comes from the chest opened with a mossy key after each kill.",
+   "kcUnit": "mossy-key chest (once per kill)",
+   "drops": [
+    {
+     "id": 22372,
+     "name": "Bryophyta's essence",
+     "num": 1,
+     "den": 118,
+     "group": "chest",
+     "rolls": 1
+    }
+   ]
+  },
+  {
+   "boss": "Barrows",
+   "encounter": "Barrows",
+   "wiki": "https://oldschool.runescape.wiki/w/Chest_(Barrows)",
+   "readDate": "2026-10-31/11-01",
+   "note": "Per chest with all six brothers killed (Wiki ~1/350.14 a specific piece, ~1/15.01 any piece). Fewer brothers = fewer rolls and lower odds. Combining pieces treats them as independent: an approximation.",
+   "kcUnit": "Barrows chest",
+   "drops": [
+    {
+     "id": 4708,
+     "name": "Ahrim's hood",
+     "num": 1,
+     "den": 350.14,
+     "group": "t:4708",
+     "rolls": 1,
+     "condition": "All six brothers killed"
+    },
+    {
+     "id": 4712,
+     "name": "Ahrim's robetop",
+     "num": 1,
+     "den": 350.14,
+     "group": "t:4712",
+     "rolls": 1,
+     "condition": "All six brothers killed"
+    },
+    {
+     "id": 4714,
+     "name": "Ahrim's robeskirt",
+     "num": 1,
+     "den": 350.14,
+     "group": "t:4714",
+     "rolls": 1,
+     "condition": "All six brothers killed"
+    },
+    {
+     "id": 4710,
+     "name": "Ahrim's staff",
+     "num": 1,
+     "den": 350.14,
+     "group": "t:4710",
+     "rolls": 1,
+     "condition": "All six brothers killed"
+    },
+    {
+     "id": 4716,
+     "name": "Dharok's helm",
+     "num": 1,
+     "den": 350.14,
+     "group": "t:4716",
+     "rolls": 1,
+     "condition": "All six brothers killed"
+    },
+    {
+     "id": 4720,
+     "name": "Dharok's platebody",
+     "num": 1,
+     "den": 350.14,
+     "group": "t:4720",
+     "rolls": 1,
+     "condition": "All six brothers killed"
+    },
+    {
+     "id": 4722,
+     "name": "Dharok's platelegs",
+     "num": 1,
+     "den": 350.14,
+     "group": "t:4722",
+     "rolls": 1,
+     "condition": "All six brothers killed"
+    },
+    {
+     "id": 4718,
+     "name": "Dharok's greataxe",
+     "num": 1,
+     "den": 350.14,
+     "group": "t:4718",
+     "rolls": 1,
+     "condition": "All six brothers killed"
+    },
+    {
+     "id": 4724,
+     "name": "Guthan's helm",
+     "num": 1,
+     "den": 350.14,
+     "group": "t:4724",
+     "rolls": 1,
+     "condition": "All six brothers killed"
+    },
+    {
+     "id": 4728,
+     "name": "Guthan's platebody",
+     "num": 1,
+     "den": 350.14,
+     "group": "t:4728",
+     "rolls": 1,
+     "condition": "All six brothers killed"
+    },
+    {
+     "id": 4730,
+     "name": "Guthan's chainskirt",
+     "num": 1,
+     "den": 350.14,
+     "group": "t:4730",
+     "rolls": 1,
+     "condition": "All six brothers killed"
+    },
+    {
+     "id": 4726,
+     "name": "Guthan's warspear",
+     "num": 1,
+     "den": 350.14,
+     "group": "t:4726",
+     "rolls": 1,
+     "condition": "All six brothers killed"
+    },
+    {
+     "id": 4732,
+     "name": "Karil's coif",
+     "num": 1,
+     "den": 350.14,
+     "group": "t:4732",
+     "rolls": 1,
+     "condition": "All six brothers killed"
+    },
+    {
+     "id": 4736,
+     "name": "Karil's leathertop",
+     "num": 1,
+     "den": 350.14,
+     "group": "t:4736",
+     "rolls": 1,
+     "condition": "All six brothers killed"
+    },
+    {
+     "id": 4738,
+     "name": "Karil's leatherskirt",
+     "num": 1,
+     "den": 350.14,
+     "group": "t:4738",
+     "rolls": 1,
+     "condition": "All six brothers killed"
+    },
+    {
+     "id": 4734,
+     "name": "Karil's crossbow",
+     "num": 1,
+     "den": 350.14,
+     "group": "t:4734",
+     "rolls": 1,
+     "condition": "All six brothers killed"
+    },
+    {
+     "id": 4745,
+     "name": "Torag's helm",
+     "num": 1,
+     "den": 350.14,
+     "group": "t:4745",
+     "rolls": 1,
+     "condition": "All six brothers killed"
+    },
+    {
+     "id": 4749,
+     "name": "Torag's platebody",
+     "num": 1,
+     "den": 350.14,
+     "group": "t:4749",
+     "rolls": 1,
+     "condition": "All six brothers killed"
+    },
+    {
+     "id": 4751,
+     "name": "Torag's platelegs",
+     "num": 1,
+     "den": 350.14,
+     "group": "t:4751",
+     "rolls": 1,
+     "condition": "All six brothers killed"
+    },
+    {
+     "id": 4747,
+     "name": "Torag's hammers",
+     "num": 1,
+     "den": 350.14,
+     "group": "t:4747",
+     "rolls": 1,
+     "condition": "All six brothers killed"
+    },
+    {
+     "id": 4753,
+     "name": "Verac's helm",
+     "num": 1,
+     "den": 350.14,
+     "group": "t:4753",
+     "rolls": 1,
+     "condition": "All six brothers killed"
+    },
+    {
+     "id": 4757,
+     "name": "Verac's brassard",
+     "num": 1,
+     "den": 350.14,
+     "group": "t:4757",
+     "rolls": 1,
+     "condition": "All six brothers killed"
+    },
+    {
+     "id": 4759,
+     "name": "Verac's plateskirt",
+     "num": 1,
+     "den": 350.14,
+     "group": "t:4759",
+     "rolls": 1,
+     "condition": "All six brothers killed"
+    },
+    {
+     "id": 4755,
+     "name": "Verac's flail",
+     "num": 1,
+     "den": 350.14,
+     "group": "t:4755",
+     "rolls": 1,
+     "condition": "All six brothers killed"
+    }
+   ],
+   "notModelled": [
+    "Reward-potential (non-equipment) loot and runs with fewer than six brothers"
+   ]
+  },
+  {
+   "boss": "Eclipse Moon",
+   "encounter": "Eclipse Moon",
+   "wiki": "https://oldschool.runescape.wiki/w/Lunar_Chest",
+   "readDate": "2026-10-31/11-01",
+   "note": "Loot comes from the Lunar Chest: each Eclipse Moon defeated that run = one 1/56 roll for its set; one piece per hit, no duplicates until the set is complete.",
+   "setTableChance": 0.017857142857142856,
+   "kcUnit": "Eclipse Moon kill (Lunar Chest roll)",
+   "drops": [
+    {
+     "id": 29000,
+     "name": "Eclipse atlatl",
+     "num": 1,
+     "den": 224,
+     "group": "lunar-chest",
+     "rolls": 1
+    },
+    {
+     "id": 29010,
+     "name": "Eclipse moon helm",
+     "num": 1,
+     "den": 224,
+     "group": "lunar-chest",
+     "rolls": 1
+    },
+    {
+     "id": 29004,
+     "name": "Eclipse moon chestplate",
+     "num": 1,
+     "den": 224,
+     "group": "lunar-chest",
+     "rolls": 1
+    },
+    {
+     "id": 29007,
+     "name": "Eclipse moon tassets",
+     "num": 1,
+     "den": 224,
+     "group": "lunar-chest",
+     "rolls": 1
+    }
+   ],
+   "notModelled": [
+    "Standard Lunar Chest loot (rolled only when no unique is received)"
+   ]
+  },
+  {
+   "boss": "Blood Moon",
+   "encounter": "Blood Moon",
+   "wiki": "https://oldschool.runescape.wiki/w/Lunar_Chest",
+   "readDate": "2026-10-31/11-01",
+   "note": "Loot comes from the Lunar Chest: each Blood Moon defeated that run = one 1/56 roll for its set; one piece per hit, no duplicates until the set is complete.",
+   "setTableChance": 0.017857142857142856,
+   "kcUnit": "Blood Moon kill (Lunar Chest roll)",
+   "drops": [
+    {
+     "id": 28997,
+     "name": "Dual macuahuitl",
+     "num": 1,
+     "den": 224,
+     "group": "lunar-chest",
+     "rolls": 1
+    },
+    {
+     "id": 29028,
+     "name": "Blood moon helm",
+     "num": 1,
+     "den": 224,
+     "group": "lunar-chest",
+     "rolls": 1
+    },
+    {
+     "id": 29022,
+     "name": "Blood moon chestplate",
+     "num": 1,
+     "den": 224,
+     "group": "lunar-chest",
+     "rolls": 1
+    },
+    {
+     "id": 29025,
+     "name": "Blood moon tassets",
+     "num": 1,
+     "den": 224,
+     "group": "lunar-chest",
+     "rolls": 1
+    }
+   ],
+   "notModelled": [
+    "Standard Lunar Chest loot (rolled only when no unique is received)"
+   ]
+  },
+  {
+   "boss": "Blue Moon",
+   "encounter": "Blue Moon",
+   "wiki": "https://oldschool.runescape.wiki/w/Lunar_Chest",
+   "readDate": "2026-10-31/11-01",
+   "note": "Loot comes from the Lunar Chest: each Blue Moon defeated that run = one 1/56 roll for its set; one piece per hit, no duplicates until the set is complete.",
+   "setTableChance": 0.017857142857142856,
+   "kcUnit": "Blue Moon kill (Lunar Chest roll)",
+   "drops": [
+    {
+     "id": 28988,
+     "name": "Blue moon spear",
+     "num": 1,
+     "den": 224,
+     "group": "lunar-chest",
+     "rolls": 1
+    },
+    {
+     "id": 29019,
+     "name": "Blue moon helm",
+     "num": 1,
+     "den": 224,
+     "group": "lunar-chest",
+     "rolls": 1
+    },
+    {
+     "id": 29013,
+     "name": "Blue moon chestplate",
+     "num": 1,
+     "den": 224,
+     "group": "lunar-chest",
+     "rolls": 1
+    },
+    {
+     "id": 29016,
+     "name": "Blue moon tassets",
+     "num": 1,
+     "den": 224,
+     "group": "lunar-chest",
+     "rolls": 1
+    }
+   ],
+   "notModelled": [
+    "Standard Lunar Chest loot (rolled only when no unique is received)"
+   ]
+  },
+  {
+   "boss": "Nex",
+   "encounter": "Nex",
+   "wiki": "https://oldschool.runescape.wiki/w/Nex",
+   "readDate": "2026-12-16",
+   "note": "The unique roll is weighted by contribution. Nexling uses a separate roll.",
+   "drops": [
+    {
+     "id": 26370,
+     "name": "Ancient hilt",
+     "num": 1,
+     "den": 516,
+     "group": "unique",
+     "rolls": 1,
+     "condition": "Full contribution reference. Actual odds depend on personal contribution and MVP status."
+    },
+    {
+     "id": 26372,
+     "name": "Nihil horn",
+     "num": 1,
+     "den": 258,
+     "group": "unique",
+     "rolls": 1,
+     "condition": "Full contribution reference. Actual odds depend on personal contribution and MVP status."
+    },
+    {
+     "id": 26376,
+     "name": "Torva full helm (damaged)",
+     "num": 1,
+     "den": 258,
+     "group": "unique",
+     "rolls": 1,
+     "condition": "Full contribution reference. Actual odds depend on personal contribution and MVP status."
+    },
+    {
+     "id": 26378,
+     "name": "Torva platebody (damaged)",
+     "num": 1,
+     "den": 258,
+     "group": "unique",
+     "rolls": 1,
+     "condition": "Full contribution reference. Actual odds depend on personal contribution and MVP status."
+    },
+    {
+     "id": 26380,
+     "name": "Torva platelegs (damaged)",
+     "num": 1,
+     "den": 258,
+     "group": "unique",
+     "rolls": 1,
+     "condition": "Full contribution reference. Actual odds depend on personal contribution and MVP status."
+    },
+    {
+     "id": 26235,
+     "name": "Zaryte vambraces",
+     "num": 1,
+     "den": 172,
+     "group": "unique",
+     "rolls": 1,
+     "condition": "Full contribution reference. Actual odds depend on personal contribution and MVP status."
+    },
+    {
+     "id": 26348,
+     "name": "Nexling",
+     "num": 1,
+     "den": 500,
+     "group": "t:26348",
+     "rolls": 1,
+     "condition": "Full contribution reference. Actual odds depend on personal contribution and MVP status."
+    }
+   ]
+  },
+  {
+   "boss": "The Nightmare",
+   "encounter": "The Nightmare",
+   "wiki": "https://oldschool.runescape.wiki/w/The_Nightmare",
+   "readDate": "2026-12-16",
+   "note": "Equipment and orb tables are separate. A sufficiently large team can receive extra rolls.",
+   "drops": [
+    {
+     "id": 24422,
+     "name": "Nightmare staff",
+     "num": 1,
+     "den": 300,
+     "group": "staff",
+     "rolls": 1,
+     "condition": "Base encounter rate. Party size affects the extra rolls, and contribution affects personal rewards."
+    },
+    {
+     "id": 24419,
+     "name": "Inquisitor's great helm",
+     "num": 1,
+     "den": 420,
+     "group": "staff",
+     "rolls": 1,
+     "condition": "Base encounter rate. Party size affects the extra rolls, and contribution affects personal rewards."
+    },
+    {
+     "id": 24420,
+     "name": "Inquisitor's hauberk",
+     "num": 1,
+     "den": 420,
+     "group": "staff",
+     "rolls": 1,
+     "condition": "Base encounter rate. Party size affects the extra rolls, and contribution affects personal rewards."
+    },
+    {
+     "id": 24421,
+     "name": "Inquisitor's plateskirt",
+     "num": 1,
+     "den": 420,
+     "group": "staff",
+     "rolls": 1,
+     "condition": "Base encounter rate. Party size affects the extra rolls, and contribution affects personal rewards."
+    },
+    {
+     "id": 24417,
+     "name": "Inquisitor's mace",
+     "num": 1,
+     "den": 750,
+     "group": "staff",
+     "rolls": 1,
+     "condition": "Base encounter rate. Party size affects the extra rolls, and contribution affects personal rewards."
+    },
+    {
+     "id": 24517,
+     "name": "Eldritch orb",
+     "num": 1,
+     "den": 960,
+     "group": "orb",
+     "rolls": 1,
+     "condition": "Base encounter rate. Party size affects the extra rolls, and contribution affects personal rewards."
+    },
+    {
+     "id": 24511,
+     "name": "Harmonised orb",
+     "num": 1,
+     "den": 960,
+     "group": "orb",
+     "rolls": 1,
+     "condition": "Base encounter rate. Party size affects the extra rolls, and contribution affects personal rewards."
+    },
+    {
+     "id": 24514,
+     "name": "Volatile orb",
+     "num": 1,
+     "den": 960,
+     "group": "orb",
+     "rolls": 1,
+     "condition": "Base encounter rate. Party size affects the extra rolls, and contribution affects personal rewards."
+    },
+    {
+     "id": 24491,
+     "name": "Little nightmare",
+     "num": 1,
+     "den": 800,
+     "group": "t:24491",
+     "rolls": 1,
+     "condition": "Solo base. Two, three and four players use 1/1,600, 1/2,400 and 1/3,200. Five or more use a 1/4,000 base."
+    }
+   ]
+  },
+  {
+   "boss": "Doom of Mokhaiotl",
+   "encounter": "Doom of Mokhaiotl",
+   "wiki": "https://oldschool.runescape.wiki/w/Doom_of_Mokhaiotl",
+   "readDate": "2026-12-16",
+   "note": "The rates shown are for the first eligible delve. Deeper delves have different rates.",
+   "drops": [
+    {
+     "id": 31109,
+     "name": "Mokhaiotl cloth",
+     "num": 1,
+     "den": 2500,
+     "group": "t:31109",
+     "rolls": 1,
+     "condition": "At delve 2. Delve 3: 1/2,000. Delve 4: 1/1,350. Delves 5?9+: 1/810, 1/765, 1/720, 1/630, 1/540."
+    },
+    {
+     "id": 31115,
+     "name": "Eye of Ayak (uncharged)",
+     "num": 1,
+     "den": 2000,
+     "group": "t:31115",
+     "rolls": 1,
+     "condition": "At delve 3. Delve 4: 1/1,350. Delves 5?9+: 1/810, 1/765, 1/720, 1/630, 1/540."
+    },
+    {
+     "id": 31088,
+     "name": "Avernic treads",
+     "num": 1,
+     "den": 1350,
+     "group": "t:31088",
+     "rolls": 1,
+     "condition": "At delve 4. Delves 5?9+: 1/810, 1/765, 1/720, 1/630, 1/540."
+    },
+    {
+     "id": 31130,
+     "name": "Dom",
+     "num": 1,
+     "den": 1000,
+     "group": "t:31130",
+     "rolls": 1,
+     "condition": "At delve 6. Delves 7, 8 and 9+ use 1/750, 1/500 and 1/250."
+    }
+   ],
+   "notModelled": [
+    "Delve-level distributions and deeper-roll rates are required for historical odds."
+   ]
+  },
+  {
+   "boss": "The Mimic",
+   "encounter": "The Mimic",
+   "wiki": "https://oldschool.runescape.wiki/w/The_Mimic",
+   "readDate": "2026-12-16",
+   "drops": [
+    {
+     "id": 23185,
+     "name": "Ring of 3rd Age",
+     "num": 6,
+     "den": 228,
+     "group": "t:23185",
+     "rolls": 1,
+     "condition": "First-attempt master casket. Later master attempts use 6/240. Elite first attempt uses 6/250 and later elite attempts use 6/264."
+    }
+   ],
+   "notModelled": [
+    "Historical odds require casket tiers and attempt outcomes."
+   ]
+  }
+ ]
+}
