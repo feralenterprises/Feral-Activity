@@ -1,6 +1,6 @@
 package com.feralenterprises.trashpanda.ui;
 
-import java.awt.KeyboardFocusManager;
+import java.awt.Window;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -9,6 +9,7 @@ import java.util.function.DoubleConsumer;
 import java.util.function.LongSupplier;
 import javax.swing.JComponent;
 import javax.swing.Timer;
+import javax.swing.SwingUtilities;
 
 /**
  * One Swing timer for the whole panel. It runs at 60 frames a second only while something is changing and at 30 for
@@ -163,8 +164,8 @@ final class Motion
     boolean resting()
     {
         if (staged) return false;
-        return clock.getAsLong() - touched > PATIENCE ||
-            KeyboardFocusManager.getCurrentKeyboardFocusManager().getActiveWindow() == null;
+        Window window = scene == null ? null : SwingUtilities.getWindowAncestor(scene);
+        return clock.getAsLong() - touched > PATIENCE || window == null || !window.isActive();
     }
 
     boolean running()

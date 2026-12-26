@@ -526,15 +526,26 @@ final class Ui
 		});
 	}
 
-	/** Before a line that is being typed in goes away. Swing would pass the keyboard to the next button instead. */
+	/** Inspect only the components in the page being dismissed. */
+	static boolean focusWithin(Component component)
+	{
+		if (component == null) return false;
+		if (component.isFocusOwner()) return true;
+		if (component instanceof Container)
+			for (Component child : ((Container) component).getComponents())
+				if (focusWithin(child)) return true;
+		return false;
+	}
+
+	/** Restore the prior component only within the same window; otherwise let Swing handle traversal. */
 	static void giveBack(Component leaving)
 	{
-		Component owner = KeyboardFocusManager.getCurrentKeyboardFocusManager().getFocusOwner();
-		if (owner == null || !SwingUtilities.isDescendingFrom(owner, leaving)) return;
+		if (!focusWithin(leaving)) return;
 		Component to = typist;
 		typist = null;
-		if (to == null || !to.isShowing() || !to.requestFocusInWindow())
-			KeyboardFocusManager.getCurrentKeyboardFocusManager().clearFocusOwner();
+		Window window = SwingUtilities.getWindowAncestor(leaving);
+		if (window != null && to != null && to.isShowing() && SwingUtilities.getWindowAncestor(to) == window)
+			to.requestFocusInWindow();
 	}
 
 	/** Lights up under the pointer, and runs an action on a left click or from the keyboard. */
