@@ -225,7 +225,7 @@
    "boss": "Phantom Muspah",
    "encounter": "Phantom Muspah",
    "wiki": "https://oldschool.runescape.wiki/w/Phantom_Muspah",
-   "readDate": "2026-10-31/11-01",
+   "readDate": "2026-12-24",
    "note": "If a Venator shard is received no other drop is given.",
    "drops": [
     {
@@ -243,10 +243,15 @@
      "den": 100,
      "group": "unique",
      "rolls": 1
+    },
+    {
+     "id": 27590,
+     "name": "Muphin",
+     "num": 1,
+     "den": 2500,
+     "group": "t:27590",
+     "rolls": 1
     }
-   ],
-   "gaps": [
-    "Pet (Muphin) rate not present in the Drops text read on 2026-10-31/11-01: not offered"
    ]
   },
   {
@@ -994,7 +999,7 @@
    "boss": "Alchemical Hydra",
    "encounter": "Alchemical Hydra",
    "wiki": "https://oldschool.runescape.wiki/w/Alchemical_Hydra",
-   "readDate": "2026-10-31/11-01",
+   "readDate": "2026-12-24",
    "note": "The first drop can be a unique (~1/87.6 to hit the table); the second is always standard.",
    "drops": [
     {
@@ -1020,13 +1025,34 @@
      "den": 1001,
      "group": "unique",
      "rolls": 1
+    },
+    {
+     "id": 23077,
+     "name": "Alchemical hydra heads",
+     "num": 1,
+     "den": 256,
+     "group": "t:23077",
+     "rolls": 1
+    },
+    {
+     "id": 23064,
+     "name": "Jar of chemicals",
+     "num": 1,
+     "den": 2000,
+     "group": "t:23064",
+     "rolls": 1
+    },
+    {
+     "id": 22746,
+     "name": "Ikkle hydra",
+     "num": 1,
+     "den": 3000,
+     "group": "t:22746",
+     "rolls": 1
     }
    ],
    "notModelled": [
     "Hydra's eye/fang/heart 1/181.1: always received in a fixed order, so a specific piece is not a constant rate"
-   ],
-   "gaps": [
-    "Pet (Ikkle hydra): Tertiary section read empty on 2026-10-31/11-01: not offered"
    ]
   },
   {
@@ -1121,7 +1147,7 @@
    "boss": "Abyssal Sire",
    "encounter": "Abyssal Sire",
    "wiki": "https://oldschool.runescape.wiki/w/Abyssal_Sire",
-   "readDate": "2026-12-16",
+   "readDate": "2026-12-24",
    "drops": [
     {
      "id": 13273,
@@ -1135,24 +1161,27 @@
      "id": 13265,
      "name": "Abyssal dagger",
      "num": 26,
-     "den": 128,
+     "den": 12800,
      "group": "offering",
      "rolls": 1,
-     "condition": "Per Unsired offering. Chance is 26/123 if the pet is removed from the table."
+     "condition": "From an Unsired: 26/128 per offering (26/123 without the pet). Shown here per kill.",
+     "per": "Unsired"
     },
     {
      "id": 13262,
      "name": "Abyssal orphan",
      "num": 5,
-     "den": 128,
+     "den": 12800,
      "group": "offering",
      "rolls": 1,
-     "condition": "Per Unsired offering when eligible for the pet. Ownership and reclaim status affect eligibility."
+     "condition": "From an Unsired: 5/128 per offering while eligible for the pet. Shown here per kill.",
+     "per": "Unsired"
     }
    ],
    "notModelled": [
-    "Bludgeon pieces, Abyssal dagger and the pet come from offering the Unsired, not from the kill"
-   ]
+    "Bludgeon pieces: no duplicate until the set is complete, so a specific piece is not a constant rate"
+   ],
+   "note": "The dagger and pet come from offering an Unsired. Their rates include the 1/100 Unsired drop, and they are left out of the chance of any notable drop because the Unsired already counts."
   },
   {
    "boss": "Araxxor",
@@ -1195,7 +1224,7 @@
    "boss": "Duke Sucellus",
    "encounter": "Duke Sucellus",
    "wiki": "https://oldschool.runescape.wiki/w/Duke_Sucellus",
-   "readDate": "2026-10-31/11-01",
+   "readDate": "2026-12-24",
    "note": "1/90 unique table per kill; secondary uniques replace normal loot when the unique roll fails, so at most one per kill. Normal (not awakened) rates.",
    "drops": [
     {
@@ -1245,14 +1274,19 @@
      "den": 48.5,
      "group": "unique",
      "rolls": 1
+    },
+    {
+     "id": 28250,
+     "name": "Baron",
+     "num": 1,
+     "den": 2500,
+     "group": "t:28250",
+     "rolls": 1
     }
    ],
    "notModelled": [
     "Magus vestige: invisible-roll progression, not a constant per-kill rate",
     "Tablet and quartz: rates change with kill count"
-   ],
-   "gaps": [
-    "Pet (Baron): Tertiary not readable on 2026-10-31/11-01: not offered"
    ]
   },
   {
@@ -1496,7 +1530,7 @@
      "den": 300,
      "group": "unique",
      "rolls": 1,
-     "condition": "Wiki: 1/120 unique roll ? 2/5 horn (solo)"
+     "condition": "Wiki: 1/120 unique roll × 2/5 horn (solo)"
     },
     {
      "id": 30888,
@@ -1508,7 +1542,7 @@
     }
    ],
    "notModelled": [
-    "Oathplate armour: Wiki gives 1/120 ? 3/5 for 'a piece' but not a per-piece rate"
+    "Oathplate armour: Wiki gives 1/120 × 3/5 for 'a piece' but not a per-piece rate"
    ]
   },
   {
@@ -2942,6 +2976,9 @@
      "rolls": 1,
      "condition": "Solo base. Two, three and four players use 1/1,600, 1/2,400 and 1/3,200. Five or more use a 1/4,000 base."
     }
+   ],
+   "notModelled": [
+    "Jar of dreams, about 1/1,900: its team scaling is not modelled"
    ]
   },
   {
@@ -2958,7 +2995,7 @@
      "den": 2500,
      "group": "t:31109",
      "rolls": 1,
-     "condition": "At delve 2. Delve 3: 1/2,000. Delve 4: 1/1,350. Delves 5?9+: 1/810, 1/765, 1/720, 1/630, 1/540."
+     "condition": "At delve 2. Delve 3: 1/2,000. Delve 4: 1/1,350. Delves 5–9+: 1/810, 1/765, 1/720, 1/630, 1/540."
     },
     {
      "id": 31115,
@@ -2967,7 +3004,7 @@
      "den": 2000,
      "group": "t:31115",
      "rolls": 1,
-     "condition": "At delve 3. Delve 4: 1/1,350. Delves 5?9+: 1/810, 1/765, 1/720, 1/630, 1/540."
+     "condition": "At delve 3. Delve 4: 1/1,350. Delves 5–9+: 1/810, 1/765, 1/720, 1/630, 1/540."
     },
     {
      "id": 31088,
@@ -2976,7 +3013,7 @@
      "den": 1350,
      "group": "t:31088",
      "rolls": 1,
-     "condition": "At delve 4. Delves 5?9+: 1/810, 1/765, 1/720, 1/630, 1/540."
+     "condition": "At delve 4. Delves 5–9+: 1/810, 1/765, 1/720, 1/630, 1/540."
     },
     {
      "id": 31130,

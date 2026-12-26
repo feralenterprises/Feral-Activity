@@ -1,0 +1,199 @@
+Wintertodt	Firemaking	screen	396	WINT_STATUS
+Tempoross	Fishing	screen	437	TEMPOROSS_HUD
+Guardians of the Rift	Runecraft	screen	746	GOTR_HUD
+Guardians of the Rift	Runecraft	screen	745	GOTR_OVERLAY
+Motherlode Mine	Mining	screen	382	MOTHERLODE_HUD
+Hallowed Sepulchre	Agility	screen	668	HALLOWED_OVERLAY
+Pyramid Plunder	Thieving	screen	428	NTK_OVERLAY
+Barbarian Assault	Ranged	screen	485	BARBASSAULT_OVER_ATT
+Barbarian Assault	Ranged	screen	486	BARBASSAULT_OVER_COL
+Barbarian Assault	Ranged	screen	487	BARBASSAULT_OVER_DEF
+Barbarian Assault	Ranged	screen	488	BARBASSAULT_OVER_HEAL
+Nightmare Zone	Strength	screen	202	NZONE_GAME
+Pest Control	Attack	screen	408	PEST_STATUS_OVERLAY
+Giants' Foundry	Smithing	screen	754	GIANTS_FOUNDRY_HUD
+Tithe Farm	Farming	screen	241	HOSIDIUS_STRIP_FARMING
+Castle Wars	Magic	screen	58	CASTLEWARS_STATUS_OVERLAY_SARADOMIN
+Castle Wars	Magic	screen	59	CASTLEWARS_STATUS_OVERLAY_ZAMORAK
+Soul Wars	Prayer	screen	375	SOUL_WARS_GAME
+Trouble Brewing	Cooking	screen	415	BREW_OVERLAY
+Fishing Trawler	Fishing	screen	366	TRAWLER_OVERLAY
+Rogues' Den	Thieving	screen	290	ROGUESDEN_DIALS
+Rogues' Den	Thieving	screen	688	ROGUESDEN_MOSAIC
+Blast Furnace	Smithing	screen	474	BLAST_FURNACE_HUD
+Last Man Standing	Ranged	screen	328	BR_OVERLAY
+Mage Training Arena	Magic	screen	194	MAGICTRAINING_ALCHEM
+Mage Training Arena	Magic	screen	195	MAGICTRAINING_ENCHA
+Mage Training Arena	Magic	screen	196	MAGICTRAINING_GRAVE
+Mage Training Arena	Magic	screen	198	MAGICTRAINING_TELE
+Volcanic Mine	Mining	screen	611	FOSSIL_VOLCANIC_MINE
+Sailing · Trials	Sailing	screen	931	SAILING_BT_HUD
+Chambers of Xeric	Attack	screen	513	RAIDS_OVERLAY
+Theatre of Blood	Magic	screen	28	TOB_HUD
+Tombs of Amascut	Ranged	screen	481	TOA_HUD
+The Gauntlet	Fishing	screen	637	GAUNTLET_OVERLAY
+Bolt enchanting	Magic	animation	4462	HUMAN_XBOW_ENCHANT_ARROWTIP
+Bolt enchanting	Magic	animation	10096	HUMAN_XBOW_ENCHANT_ARROWTIP_WALKMERGE
+Gem cutting	Crafting	animation	885	HUMAN_DRAGONSTONECUTTING
+Gem cutting	Crafting	animation	886	HUMAN_DIAMONDCUTTING
+Gem cutting	Crafting	animation	887	HUMAN_RUBYCUTTING
+Gem cutting	Crafting	animation	888	HUMAN_SAPPHIRECUTTING
+Gem cutting	Crafting	animation	889	HUMAN_EMERALDCUTTING
+Gem cutting	Crafting	animation	890	HUMAN_OPALCUTTING
+Gem cutting	Crafting	animation	891	HUMAN_JADECUTTING
+Gem cutting	Crafting	animation	892	HUMAN_REDTOPAZCUTTING
+Gem cutting	Crafting	animation	2717	HUMAN_ONYXCUTTING
+Gem cutting	Crafting	animation	7185	HUMAN_ZENYTECUTTING
+Rogues' Den	Thieving	animation	2244	ROGUESDEN_PLAYER_DISARM_FLOOR
+Rogues' Den	Thieving	animation	2245	ROGUESDEN_PLAYER_DISARM_WALL_RIGHT
+Rogues' Den	Thieving	animation	2246	ROGUESDEN_PLAYER_DISARM_WALL_INFRONT
+Rogues' Den	Thieving	animation	2247	ROGUE_PLAYER_CRACK_SAFE_START
+Sailing · Salvaging	Sailing	animation	13569	SAILING_HUMAN_SALVAGE_HOOK_KANDARIN_1X3_DROP01
+Sailing · Salvaging	Sailing	animation	13576	SAILING_HUMAN_SALVAGE_HOOK_KANDARIN_2X5_DROP01
+Sailing · Salvaging	Sailing	animation	13583	SAILING_HUMAN_SALVAGE_HOOK_KANDARIN_3X8_DROP01
+Sailing · Salvaging	Sailing	animation	13596	SAILING_HUMAN_SALVAGE_HOOK_KANDARIN_1X3_SALVAGING01
+Sailing · Salvaging	Sailing	animation	13598	SAILING_HUMAN_SALVAGE_HOOK_KANDARIN_1X3_PULL01
+Sailing · Salvaging	Sailing	animation	13593	HUMAN_SAILING_SALVAGE01_LARGE01_INTERACT01
+Sailing · Charting	Sailing	animation	13301	HUMAN_SAILING_CHARTING_TELESCOPE01
+Sailing · Charting	Sailing	animation	13302	HUMAN_SAILING_CHARTING_WRITING01
+Sailing · Charting	Sailing	animation	13303	HUMAN_SAILING_CHARTING_TROLL01
+Sailing · Charting	Sailing	animation	13304	HUMAN_SAILING_CHARTING_DUCK_PICKUP01
+Sailing · Charting	Sailing	animation	13305	HUMAN_SAILING_CHARTING_DUCK_PLACE01
+Sailing · Trawling	Fishing	animation	13451	SAILING_HUMAN_TRAWLING_NET_KANDARIN_2X5_ENGAGE01
+Sailing · Trawling	Fishing	animation	13474	SAILING_HUMAN_TRAWLING_NET_KANDARIN_3X8_ENGAGE01
+Sailing · Trawling	Fishing	animation	13449	SAILING_HUMAN_TRAWLING_NET_KANDARIN_2X5_RAISE_LEVEL01
+Sailing · Trawling	Fishing	animation	13472	SAILING_HUMAN_TRAWLING_NET_KANDARIN_3X8_RAISE_LEVEL01
+Sailing · Trawling	Fishing	animation	13436	SAILING_TRAWLING_SPREAD_BAIT
+Herbiboar	Hunter	progress	5767	HUNTING_TRAILS_USED_FOSSIL
+Mahogany Homes	Construction	progress	10554	CON_CONTRACT_HOTSPOT_1_DISPLAY
+Mahogany Homes	Construction	progress	10555	CON_CONTRACT_HOTSPOT_2_DISPLAY
+Mahogany Homes	Construction	progress	10556	CON_CONTRACT_HOTSPOT_3_DISPLAY
+Mahogany Homes	Construction	progress	10557	CON_CONTRACT_HOTSPOT_4_DISPLAY
+Mahogany Homes	Construction	progress	10558	CON_CONTRACT_HOTSPOT_5_DISPLAY
+Mahogany Homes	Construction	progress	10559	CON_CONTRACT_HOTSPOT_6_DISPLAY
+Mahogany Homes	Construction	progress	10560	CON_CONTRACT_HOTSPOT_7_DISPLAY
+Vale Totems	Fletching	progress	17622	ENT_TOTEMS_SITE_1_POINTS
+Vale Totems	Fletching	progress	17640	ENT_TOTEMS_SITE_2_POINTS
+Vale Totems	Fletching	progress	17658	ENT_TOTEMS_SITE_3_POINTS
+Vale Totems	Fletching	progress	17676	ENT_TOTEMS_SITE_4_POINTS
+Vale Totems	Fletching	progress	17694	ENT_TOTEMS_SITE_5_POINTS
+Vale Totems	Fletching	progress	17712	ENT_TOTEMS_SITE_6_POINTS
+Vale Totems	Fletching	progress	17730	ENT_TOTEMS_SITE_7_POINTS
+Vale Totems	Fletching	progress	17748	ENT_TOTEMS_SITE_8_POINTS
+Sailing · Courier	Sailing	progress	19575	PORT_TASK_SLOT_0_CARGO_TAKEN
+Sailing · Courier	Sailing	progress	19578	PORT_TASK_SLOT_1_CARGO_TAKEN
+Sailing · Courier	Sailing	progress	19581	PORT_TASK_SLOT_2_CARGO_TAKEN
+Sailing · Courier	Sailing	progress	19584	PORT_TASK_SLOT_3_CARGO_TAKEN
+Sailing · Courier	Sailing	progress	19587	PORT_TASK_SLOT_4_CARGO_TAKEN
+Sailing · Courier	Sailing	progress	19576	PORT_TASK_SLOT_0_CARGO_DELIVERED
+Sailing · Courier	Sailing	progress	19579	PORT_TASK_SLOT_1_CARGO_DELIVERED
+Sailing · Courier	Sailing	progress	19582	PORT_TASK_SLOT_2_CARGO_DELIVERED
+Sailing · Courier	Sailing	progress	19585	PORT_TASK_SLOT_3_CARGO_DELIVERED
+Sailing · Courier	Sailing	progress	19588	PORT_TASK_SLOT_4_CARGO_DELIVERED
+Sailing · Bounty	Sailing	progress	14662	BOUNTY_TASK_ITEM_COUNTER_1
+Sailing · Bounty	Sailing	progress	14663	BOUNTY_TASK_ITEM_COUNTER_2
+Sailing · Bounty	Sailing	progress	14819	BOUNTY_TASK_ITEM_COUNTER_3
+Sailing · Bounty	Sailing	progress	15370	BOUNTY_TASK_ITEM_COUNTER_4
+Sailing · Bounty	Sailing	progress	15397	BOUNTY_TASK_ITEM_COUNTER_5
+Agility	Agility	tile	2484	3437	0
+Agility	Agility	tile	2487	3437	0
+Agility	Agility	tile	1554	3640	0
+Agility	Agility	tile	3103	3261	0
+Agility	Agility	tile	3299	3194	0
+Agility	Agility	tile	3364	2830	0
+Agility	Agility	tile	3236	3417	0
+Agility	Agility	tile	2652	4039	1
+Agility	Agility	tile	2543	3553	0
+Agility	Agility	tile	3510	3485	0
+Agility	Agility	tile	2770	2747	0
+Agility	Agility	tile	1522	3625	0
+Agility	Agility	tile	3029	3332	0
+Agility	Agility	tile	3029	3333	0
+Agility	Agility	tile	3029	3334	0
+Agility	Agility	tile	3029	3335	0
+Agility	Agility	tile	2993	3933	0
+Agility	Agility	tile	2994	3933	0
+Agility	Agility	tile	2995	3933	0
+Agility	Agility	tile	3528	9873	0
+Agility	Agility	tile	2704	3464	0
+Agility	Agility	tile	3363	2998	0
+Agility	Agility	tile	2653	3676	0
+Agility	Agility	tile	3240	6109	0
+Agility	Agility	tile	2668	3297	0
+Barrows	Magic	part	1672	BARROWS_AHRIM
+Barrows	Magic	part	1673	BARROWS_DHAROK
+Barrows	Magic	part	1674	BARROWS_GUTHAN
+Barrows	Magic	part	1675	BARROWS_KARIL
+Barrows	Magic	part	1676	BARROWS_TORAG
+Barrows	Magic	part	1677	BARROWS_VERAC
+Hueycoatl	Magic	part	14014	HUEY_TAIL
+Hueycoatl	Magic	part	14017	HUEY_BODY_PART
+Hueycoatl	Magic	part	14015	HUEY_TAIL_BROKEN
+Hueycoatl	Magic	part	14018	HUEY_BODY_PART_BROKEN
+Vorkath	Magic	part	8063	VORKATH_SPAWN
+Zulrah	Magic	part	2045	SNAKEBOSS_MINION_MELEE
+Zulrah	Magic	part	2046	SNAKEBOSS_MINION_MAGIC
+Scurrius	Magic	part	7223	RAT_BOSS_GIANT_RAT
+Sarachnis	Magic	part	8714	SARACHNIS_MELEE_SPAWN
+Sarachnis	Magic	part	8715	SARACHNIS_MAGE_SPAWN
+General Graardor	Magic	part	2216	GODWARS_SERGEANT_GOBLIN1
+General Graardor	Magic	part	2217	GODWARS_SERGEANT_GOBLIN2
+General Graardor	Magic	part	2218	GODWARS_SERGEANT_GOBLIN3
+Commander Zilyana	Magic	part	2206	GODWARS_SARADOMIN_UNICORN
+Commander Zilyana	Magic	part	2207	GODWARS_SARADOMIN_LION
+Commander Zilyana	Magic	part	2208	GODWARS_SARADOMIN_CENTAUR
+Kree'arra	Magic	part	3163	GODWARS_ARMADYL_BODYGUARD_SKREE
+Kree'arra	Magic	part	3164	GODWARS_ARMADYL_BODYGUARD_GEERIN
+Kree'arra	Magic	part	3165	GODWARS_ARMADYL_BODYGUARD_KILISA
+K'ril Tsutsaroth	Magic	part	3130	GODWARS_ANCIENT_GREATER_DEMON
+K'ril Tsutsaroth	Magic	part	3131	GODWARS_ANCIENT_LESSER_DEMON
+K'ril Tsutsaroth	Magic	part	3132	GODWARS_ANCIENT_BLACK_DEMON
+Nex	Magic	part	11283	NEX_SMOKEMAGE
+Nex	Magic	part	11284	NEX_SHADOWMAGE
+Nex	Magic	part	11285	NEX_BLOODMAGE
+Nex	Magic	part	11286	NEX_ICEMAGE
+Nex	Magic	part	11294	NEX_PRISON_BLOOD_REAVER_BOSS
+Abyssal Sire	Magic	part	5914	ABYSSALSIRE_LUNG
+Abyssal Sire	Magic	part	5912	ABYSSALSIRE_TENTACLE_ACTIVE
+Abyssal Sire	Magic	part	5916	ABYSSALSIRE_SPAWN
+Abyssal Sire	Magic	part	5918	ABYSSALSIRE_SCION
+Araxxor	Magic	part	13671	ARAXXOR_MINION_MIRRORBACK
+Araxxor	Magic	part	13673	ARAXXOR_MINION_EXPLODE
+Araxxor	Magic	part	13675	ARAXXOR_MINION_VENOM
+Araxxor	Magic	part	13670	ARAXXOR_MINION_EGG_MIRRORBACK
+Araxxor	Magic	part	13672	ARAXXOR_MINION_EGG_EXPLODE
+Araxxor	Magic	part	13674	ARAXXOR_MINION_EGG_VENOM
+The Whisperer	Magic	part	12208	WHISPERER_TENTACLE
+The Whisperer	Magic	part	12211	WHISPERER_SOUL
+The Whisperer	Magic	part	12212	WHISPERER_SOUL_VULNERABLE
+Royal Titans	Magic	part	14150	RT_SUMMON_ELEMENTAL_FIRE
+Royal Titans	Magic	part	14151	RT_SUMMON_ELEMENTAL_ICE
+Yama	Magic	part	14180	YAMA_JUDGE_OF_YAMA
+Yama	Magic	part	14181	YAMA_IMP
+Hespori	Magic	part	8584	HESPORI_HEALER_ACTIVE
+Scorpia	Magic	part	6616	SCORPIA_MINION
+Scorpia	Magic	part	6617	SCORPIA_GUARDIAN
+Vet'ion	Magic	part	6613	VETION_HELLHOUND_JNR
+Vet'ion	Magic	part	6614	VETION_HELLHOUND_SNR
+Calvar'ion	Magic	part	12107	VETION_HELLHOUND_JNR_SINGLES
+Calvar'ion	Magic	part	12108	VETION_HELLHOUND_SNR_SINGLES
+Venenatis	Magic	part	12000	VENENATIS_SPIDERLING
+Spindel	Magic	part	12001	SPINDEL_SPIDERLING
+Eclipse Moon	Magic	part	13019	PMOON_BOSS_ECLIPSE_CLONE
+Eclipse Moon	Magic	part	13020	PMOON_BOSS_ECLIPSE_MOON_SHIELD
+Blood Moon	Magic	part	13021	PMOON_BOSS_JAGUAR
+The Nightmare	Magic	part	9446	NIGHTMARE_SLEEPWALKER_1
+The Nightmare	Magic	part	9447	NIGHTMARE_SLEEPWALKER_2
+The Nightmare	Magic	part	9448	NIGHTMARE_SLEEPWALKER_3
+The Nightmare	Magic	part	9449	NIGHTMARE_SLEEPWALKER_4
+The Nightmare	Magic	part	9450	NIGHTMARE_SLEEPWALKER_5
+The Nightmare	Magic	part	9451	NIGHTMARE_SLEEPWALKER_6
+The Nightmare	Magic	part	9452	NIGHTMARE_PARASITE
+The Nightmare	Magic	part	9453	NIGHTMARE_PARASITE_WEAK
+The Nightmare	Magic	part	9454	NIGHTMARE_HUSK_MAGIC
+The Nightmare	Magic	part	9455	NIGHTMARE_HUSK_RANGED
+Phosani's Nightmare	Magic	part	9470	NIGHTMARE_CHALLENGE_SLEEPWALKER
+Phosani's Nightmare	Magic	part	9466	NIGHTMARE_CHALLENGE_HUSK_MAGIC
+Phosani's Nightmare	Magic	part	9467	NIGHTMARE_CHALLENGE_HUSK_RANGED
+Phosani's Nightmare	Magic	part	9468	NIGHTMARE_CHALLENGE_PARASITE
+Phosani's Nightmare	Magic	part	9469	NIGHTMARE_CHALLENGE_PARASITE_WEAK

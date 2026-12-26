@@ -53,6 +53,15 @@ public final class ActivityTracker
 	private long minimumLength;
 
 	private Session current;
+
+	// A bank or a live timer can keep a session going without producing anything.
+	private static final long SKILL_WINDOW = 1_200;
+	private Session skillOwner;
+	private long skillAt;
+	private long skillWindow;
+	private final Map<Integer, Long> beforeXp = new HashMap<>();
+	private long beforeXpAt;
+	private boolean servicePause;
 	private boolean paused;
 	private long pausedAt;
 	private long lastSignal;
@@ -62,6 +71,9 @@ public final class ActivityTracker
 	private long lastLapAt = -1;
 	private Session candidate;
 	private int candidateSignals;
+	// While waiting for personal evidence of another phase, keep unnamed XP off the boss ledger.
+	private long phaseUntil = -1;
+	private boolean anonymousStart;
 	private String target;
 	private long targetSeen;
 	private int slayerLeft = -1;
@@ -97,9 +109,199 @@ public final class ActivityTracker
 	{
 		if (npcName != null && !npcName.isEmpty())
 		{
+			anonymousStart = false;
 			target = npcName;
 			targetSeen = now;
 		}
+	}
+
+	/** The name of the fight in progress, or null. */
+	public synchronized String fightLabel()
+	{
+		return current == null || current.getKind() == Kind.SKILLING ? null : current.getLabel();
+	}
+
+	/**
+	 * An ordinary monster fought during a boss trip. It does not end the trip unless the boss stays out of the
+	 * picture for {@link #SWITCH_QUIET}.
+	 */
+	public synchronized boolean stray(String name, long now)
+	{
+		return bosses.encounter(name) == null && strayKey(combatKey(name), now);
+	}
+
+	private boolean strayKey(String key, long now)
+	{
+		return current != null && current.getKind() == Kind.BOSS && bankOpenedAt < 0
+			&& key.startsWith("combat:") && !key.equals("combat:") && now - lastSignal < SWITCH_QUIET;
+	}
+
+	public synchronized boolean isCandidate(Session session)
+	{
+		return candidate != null && candidate == session;
+	}
+
+	/** A stray kill during a boss trip is filed on its own, so its loot never leaks into the boss session. */
+	private void dropCandidate()
+	{
+		Session s = candidate;
+		candidate = null;
+		if (s == null || current == null || current.getKind() != Kind.BOSS || s.getKind() != Kind.COMBAT
+			|| s.getKills() == 0)
+		{
+			return;
+		}
+		finished.accept(s);
+	}
+
+	private boolean phasePending()
+	{
+		return phaseUntil >= 0 && current != null && current.getKills() > 0
+			&& candidate != null && "combat:".equals(candidate.getKey());
+	}
+
+	public synchronized void endPhases()
+	{
+		if (phasePending())
+		{
+			// With no confirmation the XP still belongs to ordinary combat.
+			promote(candidate.getEnd());
+			if (!paused) pause();
+		}
+		phaseUntil = -1;
+		anonymousStart = false;
+	}
+
+	/** A personally observed phase or KC is the only way to claim provisional combat XP. */
+	public synchronized void confirmedPhase(String name, long now, long window)
+	{
+		if (bankOpenedAt >= 0) return;
+		if (phasePending() && now > phaseUntil) endPhases();
+		if (fighting(name) && phasePending() && now >= candidate.getEnd())
+		{
+			Session hits = candidate;
+			candidate = null;
+			touch(hits.getStart());
+			hits.getXp().forEach((skill, gain) -> current.getXp().merge(skill, gain, Long::sum));
+			touch(hits.getEnd());
+		}
+		// The very first target may only be visible at the head. Require a recent
+		// series of local, still unnamed combat gains with no intervening boundary.
+		if (anonymousStart && current != null && "combat:".equals(current.getKey()) && paused
+			&& current.getStart() < lastSignal && now >= lastSignal && now - lastSignal <= SWITCH_QUIET
+			&& now - current.getStart() <= window && target == null && candidate == null)
+		{
+			touch(now);
+		}
+		if (current != null && "combat:".equals(current.getKey()) && (paused || !anonymousStart))
+		{
+			finish();
+		}
+		confirmedFight(name, now);
+		if (fighting(name)) phaseUntil = now + window;
+	}
+
+	/** An unambiguous encounter interaction can precede the first XP drop and supplies used. */
+	public synchronized void confirmedFight(String name, long now)
+	{
+		if (bankOpenedAt >= 0)
+		{
+			return;
+		}
+		target(name, now);
+		String key = combatKey(name);
+		if (candidate != null && key.equals(candidate.getKey()))
+		{
+			promote(now);
+			return;
+		}
+		dropCandidate();
+		if (current != null && !current.getKey().equals(key) && !current.getKey().equals("combat:"))
+		{
+			finish();
+		}
+		signal(key, now, () -> combat(name));
+	}
+
+	/** Explicit game evidence beats a pending switch. Preserve same-tick XP that arrived before its context. */
+	public synchronized void activity(Activity activity, long now)
+	{
+		endPhases();
+		target = null;
+		if (current != null && activity.key.equals(current.getKey()))
+		{
+			candidate = null;
+			touch(now);
+			return;
+		}
+		if (candidate != null && plainGain(candidate, activity, now - candidate.getEnd()))
+		{
+			promote(now);
+		}
+		else if (current == null || paused || !plainGain(current, activity, now - lastSignal))
+		{
+			finish();
+			candidate = null;
+			start(named(activity.key, activity.label, activity.combat ? Kind.COMBAT : Kind.SKILLING, activity.label), now);
+			skillOwner = null;
+			if (activity.combat)
+			{
+				inventoryBoundary();
+			}
+			return;
+		}
+		current.setKey(activity.key);
+		current.setLabel(activity.label);
+		current.setSubject(activity.label);
+		current.setKind(activity.combat ? Kind.COMBAT : Kind.SKILLING);
+		touch(now);
+	}
+
+	private static boolean plainGain(Session s, Activity a, long age)
+	{
+		return age >= 0 && age <= SKILL_WINDOW && (s.getKey().startsWith("skill:") || s.getKey().equals("combat:"))
+			&& s.primarySkill() != null && a.accepts(s.primarySkill()) && s.elapsed() <= SKILL_WINDOW;
+	}
+
+	public synchronized boolean hasSession()
+	{
+		return current != null;
+	}
+
+	public synchronized boolean isCurrent(Session session)
+	{
+		return current != null && current == session;
+	}
+
+	/** A late count advances the same running trip only, without resuming or switching activities. */
+	public synchronized void confirmTime(Session session, long now)
+	{
+		if (isCurrent(session) && !paused && bankOpenedAt < 0 && now > lastSignal)
+		{
+			touch(now);
+		}
+	}
+
+	public synchronized boolean fighting(String encounter)
+	{
+		return current != null && encounter.equals(current.getEncounter());
+	}
+
+	/** Rewards from an arena or a helper belong to the session, without any boss KC or rare-drop claims. */
+	public synchronized void reward(Map<Integer, Long> items, long value, long now)
+	{
+		if (current != null)
+		{
+			touch(now);
+			items.forEach((id, q) -> current.getItems().merge(id, q, Long::sum));
+			current.setValue(current.getValue() + value);
+		}
+	}
+
+	public synchronized void activityKill(Activity a, long now)
+	{
+		activity(a, now);
+		current.setKills(current.getKills() + 1);
 	}
 
 	/** A sampled, live NPC target keeps its existing fight going even without XP (misses, freezes). */
@@ -118,18 +320,28 @@ public final class ActivityTracker
 	/** Verified XP gain in one skill; {@code total} is the skill's XP after the gain. */
 	public synchronized void xp(String skill, long delta, long total, long now)
 	{
+		xp(skill, delta, total, now, null);
+	}
+
+	public synchronized void xp(String skill, long delta, long total, long now, Activity activity)
+	{
 		totalXp.put(skill, total);
 		if (delta <= 0)
 		{
 			return;
 		}
 		Session s;
-		if (COMBAT_SKILLS.contains(skill) && target != null && now - targetSeen <= TARGET_MEMORY)
+		if (activity != null)
+		{
+			activity(activity, now);
+			s = current;
+		}
+		else if (COMBAT_SKILLS.contains(skill) && target != null && now - targetSeen <= TARGET_MEMORY)
 		{
 			s = signal(combatKey(target), now, () -> combat(target));
 		}
 		else if (COMBAT_SKILLS.contains(skill) && current != null && !paused && current.getKind() != Kind.SKILLING
-			&& now - lastSignal <= TARGET_MEMORY)
+			&& !current.getKey().startsWith("activity:") && now - lastSignal <= TARGET_MEMORY)
 		{
 			s = signal(current.getKey(), now, null);
 		}
@@ -137,59 +349,219 @@ public final class ActivityTracker
 		{
 			s = signal("combat:", now, () -> named("combat:", "Combat", Kind.COMBAT, "Combat"));
 		}
+		else if ("Prayer".equals(skill) && fighting() && now - lastSignal <= TARGET_MEMORY)
+		{
+			// A bonecrusher or an offering spell. It belongs to the fight but does not keep it going.
+			current.getXp().merge(skill, delta, Long::sum);
+			return;
+		}
 		else
 		{
 			s = signal("skill:" + skill, now, () -> named("skill:" + skill, skill, Kind.SKILLING, skill));
 		}
 		s.getXp().merge(skill, delta, Long::sum);
+		if (s.getKind() == Kind.SKILLING && bankOpenedAt < 0)
+		{
+			skillSignal(s, now, SKILL_WINDOW);
+		}
+		else
+		{
+			inventoryBoundary();
+		}
 	}
 
-	/**
-	 * Inventory changes outside the bank and shops, by item: positive when gained, negative when lost. How they count
-	 * depends on the activity: gathering keeps what it gets, production weighs products against materials, a fight
-	 * counts supplies used up (net of gear swaps; its loot comes from loot events).
-	 */
+	/** The player died. A trip that has been quiet for a minute is not blamed for it. */
+	public synchronized boolean died(long now)
+	{
+		if (current == null || paused && now - lastSignal > 60_000)
+		{
+			return false;
+		}
+		current.setDeaths(current.getDeaths() + 1);
+		inventoryBoundary();
+		return true;
+	}
+
+	private boolean fighting()
+	{
+		return current != null && !paused && bankOpenedAt < 0 && current.getKind() != Kind.SKILLING;
+	}
+
+	/** Burying or scattering during a fight, or later while some of that fight's own bones are left. */
+	private boolean ownsOffering(int id)
+	{
+		return fighting() || current != null && !servicePause && bankOpenedAt < 0 && current.getKind() != Kind.SKILLING
+			&& current.getItems().getOrDefault(id, 0L) > current.getBuried().getOrDefault(id, 0L);
+	}
+
+	/** Prayer XP from a bone or ashes the player clicked. False when it is Prayer training instead. */
+	public synchronized boolean offeringXp(int id, long delta, long total, long now)
+	{
+		if (delta <= 0 || !ownsOffering(id))
+		{
+			return false;
+		}
+		totalXp.put("Prayer", total);
+		touch(now).getXp().merge("Prayer", delta, Long::sum);
+		return true;
+	}
+
+	/** One clicked bone or pile of ashes left the inventory. Its price is a cost: it was not kept to sell. */
+	public synchronized boolean offered(int id, long now)
+	{
+		if (!ownsOffering(id))
+		{
+			return false;
+		}
+		touch(now).getBuried().merge(id, 1L, Long::sum);
+		current.setCost(current.getCost() + Math.max(0, price.applyAsLong(id)));
+		return true;
+	}
+
+	/** A transfer, logout or bank visit breaks any link between XP and inventory on either side. */
+	public synchronized void inventoryBoundary()
+	{
+		skillOwner = null;
+		beforeXp.clear();
+	}
+
+	/** The client can hop worlds without sending a close for a previously open interface. */
+	public synchronized void leaveInterfaces()
+	{
+		target = null;
+		dropCandidate();
+		bankOpenedAt = -1;
+		inventoryBoundary();
+	}
+
+	/** A confirmed collection or decant ends the current stretch of play without erasing the trip. */
+	public synchronized void interruptForService()
+	{
+		inventoryBoundary();
+		target = null;
+		dropCandidate();
+		if (current != null)
+		{
+			if (!paused)
+			{
+				pause();
+			}
+			servicePause = true;
+		}
+	}
+
+	private void skillSignal(Session owner, long now, long window)
+	{
+		skillOwner = owner;
+		skillAt = now;
+		skillWindow = window;
+		if (!beforeXp.isEmpty() && now >= beforeXpAt && now - beforeXpAt <= SKILL_WINDOW)
+		{
+			record(owner, beforeXp);
+		}
+		beforeXp.clear();
+	}
+
+	private boolean recentSkill(long now)
+	{
+		return skillOwner != null && (skillOwner == current || skillOwner == candidate)
+			&& now >= skillAt && now - skillAt <= skillWindow;
+	}
+
+	/** Ground pickups are transfers except for the marks collected along an Agility course. */
+	public synchronized boolean keepPickup(int id)
+	{
+		return current != null && !paused && Presentation.of(current) == Presentation.AGILITY
+			&& SkillItems.agilityMark(id);
+	}
+
+	/** Attribute only to the skill that earned XP, including a new skill awaiting the switch threshold. */
 	public synchronized void inventory(Map<Integer, Long> delta, long now)
 	{
-		if (current == null || paused || delta.isEmpty() || now - lastSignal > TARGET_MEMORY)
+		if (delta.isEmpty() || bankOpenedAt >= 0)
 		{
 			return;
 		}
-		boolean fight = current.getKind() != Kind.SKILLING;
-		boolean production = !fight && PRODUCTION.contains(primary(current));
+		if (recentSkill(now))
+		{
+			record(skillOwner, delta);
+		}
+		else if (recordsCombatSupplies(now))
+		{
+			record(current, delta);
+		}
+		else
+		{
+			// The client can deliver an inventory update before StatChanged in the same tick.
+			// A rooftop mark may also be picked up between obstacles without another XP drop.
+			for (Map.Entry<Integer, Long> entry : delta.entrySet())
+			{
+				if (entry.getValue() > 0 && keepPickup(entry.getKey()))
+				{
+					record(current, Map.of(entry.getKey(), entry.getValue()));
+				}
+				else if (!servicePause && (current == null || current.getKind() == Kind.SKILLING || paused))
+				{
+					if (now < beforeXpAt || now - beforeXpAt > SKILL_WINDOW)
+					{
+						beforeXp.clear();
+					}
+					beforeXpAt = now;
+					beforeXp.merge(entry.getKey(), entry.getValue(), Long::sum);
+				}
+			}
+		}
+	}
+
+	private void record(Session owner, Map<Integer, Long> delta)
+	{
+		boolean fight = owner.getKind() != Kind.SKILLING;
+		Presentation display = Presentation.of(owner);
+		boolean production = display == Presentation.PRODUCTION;
 		for (Map.Entry<Integer, Long> d : delta.entrySet())
 		{
 			int id = d.getKey();
 			long q = d.getValue();
+			if (q == 0 || (q < 0 && !fight && !production)
+				|| (!fight && display != Presentation.MINIGAME && !SkillItems.accepts(primary(owner), id)))
+			{
+				continue;
+			}
 			long each = price.applyAsLong(id);
 			if (q > 0 && fight)
 			{
-				// An item coming back (unequipped, picked up again) is no longer used up.
-				long back = Math.min(q, current.getUsed().getOrDefault(id, 0L));
+				// Gear returning to inventory cancels its earlier loss. Ground pickups are filtered upstream.
+				long back = Math.min(q, owner.getUsed().getOrDefault(id, 0L));
 				if (back > 0)
 				{
-					current.getUsed().merge(id, -back, Long::sum);
-					current.setCost(current.getCost() - back * each);
+					owner.getUsed().merge(id, -back, Long::sum);
+					owner.setCost(owner.getCost() - back * each);
 				}
 			}
 			else if (q > 0)
 			{
-				current.getItems().merge(id, q, Long::sum);
-				current.setValue(current.getValue() + q * each);
+				owner.getItems().merge(id, q, Long::sum);
+				owner.setValue(owner.getValue() + q * each);
 			}
 			else if (q < 0 && (fight || production))
 			{
-				current.getUsed().merge(id, -q, Long::sum);
-				current.setCost(current.getCost() - q * each);
+				owner.getUsed().merge(id, -q, Long::sum);
+				owner.setCost(owner.getCost() - q * each);
 			}
 		}
-		current.getUsed().values().removeIf(v -> v <= 0);
+		owner.getUsed().values().removeIf(v -> v <= 0);
+	}
+
+	/** Turning materials into something else, such as crafting or cooking. */
+	public synchronized boolean producing()
+	{
+		return current != null && !paused && Presentation.of(current) == Presentation.PRODUCTION;
 	}
 
 	public synchronized boolean recordsCombatSupplies(long now)
 	{
-		return current != null && !paused && current.getKind() != Kind.SKILLING
-			&& now - lastSignal <= TARGET_MEMORY;
+		return current != null && !paused && bankOpenedAt < 0 && current.getKind() != Kind.SKILLING
+			&& !recentSkill(now) && now - lastSignal <= TARGET_MEMORY;
 	}
 
 	public synchronized void potionDoses(Map<String, PotionDoses.Usage> doses)
@@ -239,8 +611,22 @@ public final class ActivityTracker
 	/** An Agility lap: the game's lap-count message. */
 	public synchronized void lap(long now)
 	{
+		if (current != null && current.getKey().equals("skill:Agility")
+			&& lastLapAt >= 0 && now - lastLapAt < 3_000)
+		{
+			return;
+		}
+		if (candidate != null && candidate.getKey().equals("skill:Agility"))
+		{
+			promote(now);
+		}
+		if (current != null && !current.getKey().equals("skill:Agility"))
+		{
+			finish();
+		}
 		Session s = signal("skill:Agility", now, () -> named("skill:Agility", "Agility", Kind.SKILLING, "Agility"));
 		s.setLaps(s.getLaps() + 1);
+		skillSignal(s, now, SKILL_WINDOW);
 		if (lastLapAt > 0 && now - lastLapAt < 15 * 60_000L)
 		{
 			s.getLapTimes().add(now - lastLapAt);
@@ -259,6 +645,11 @@ public final class ActivityTracker
 		{
 			current.getCounts().merge(name, 1, Integer::sum);
 			touch(now);
+			if (current.getKind() == Kind.SKILLING)
+			{
+				// Rewards can follow the completion message by several ticks.
+				skillSignal(current, now, TARGET_MEMORY);
+			}
 		}
 	}
 
@@ -284,7 +675,8 @@ public final class ActivityTracker
 	/** The bank opened or closed: banking keeps a session going, and opening one closes a trip. */
 	public synchronized void bank(boolean open, long now)
 	{
-		if (current == null || (paused && (!open || current.getKind() == Kind.SKILLING)))
+		inventoryBoundary();
+		if (current == null || (paused && (!open || servicePause || current.getKind() == Kind.SKILLING)))
 		{
 			bankOpenedAt = -1;
 			return;
@@ -313,13 +705,36 @@ public final class ActivityTracker
 		}
 	}
 
+	/** Respawn time belongs to the trip. Keep its clock current without inventing attacks or hands-on time. */
+	public synchronized void waitInRoom(String name, long now)
+	{
+		if (!fighting(name) || bankOpenedAt >= 0 || servicePause) return;
+		if (paused) touch(now);
+		lastSignal = Math.max(now, lastSignal);
+	}
+
+	public synchronized void leaveRoom(String name)
+	{
+		if (!fighting(name)) return;
+		target = null;
+		dropCandidate();
+		inventoryBoundary();
+		finish();
+	}
+
 	/** Called every game tick: pauses an inactive session and finishes one paused for too long. */
 	public synchronized void tick(long now)
 	{
+		tick(now, false);
+	}
+
+	public synchronized void tick(long now, boolean betweenPhases)
+	{
+		beforeXp.clear();
 		if (current != null && !paused && bankOpenedAt < 0)
 		{
 			boolean combat = current.getKind() != Kind.SKILLING;
-			if (now - lastSignal >= (combat ? COMBAT_PAUSE : pauseAfter))
+			if (!betweenPhases && now - lastSignal >= (combat ? COMBAT_PAUSE : pauseAfter))
 			{
 				pause();
 				if (combat)
@@ -332,20 +747,23 @@ public final class ActivityTracker
 		{
 			finish();
 		}
-		if (candidate != null && now - candidate.getEnd() > SWITCH_QUIET)
+		if (phaseUntil >= 0 && now > phaseUntil) endPhases();
+		if (!phasePending() && candidate != null && now - candidate.getEnd() > SWITCH_QUIET)
 		{
-			candidate = null;
+			dropCandidate();
 		}
 	}
 
 	/** Logout or shutdown: the session pauses, so a quick return carries on with it. */
 	public synchronized void suspend()
 	{
+		endPhases();
+		inventoryBoundary();
 		if (current != null && !paused)
 		{
 			pause();
 		}
-		candidate = null;
+		dropCandidate();
 		target = null;
 		totalXp.clear();
 	}
@@ -353,6 +771,10 @@ public final class ActivityTracker
 	/** Character change: everything ends. */
 	public synchronized void stop()
 	{
+		slayerLeft = -1;
+		slayerTask = null;
+		bankOpenedAt = -1;
+		inventoryBoundary();
 		finish();
 		candidate = null;
 		target = null;
@@ -362,12 +784,22 @@ public final class ActivityTracker
 	/** Picks up a session saved before a restart or crash; it resumes if its activity continues. */
 	public synchronized void restore(Session s, long now)
 	{
+		inventoryBoundary();
 		finish();
 		current = s;
 		paused = true;
 		lastSignal = s.getEnd();
 		pausedAt = lastSignal;
 		tick(now);
+	}
+
+	/** Swaps the running trip for a better version of itself. False when there is none. */
+	public synchronized boolean replace(java.util.function.UnaryOperator<Session> better)
+	{
+		Session fixed = current == null ? null : better.apply(current);
+		if (fixed == null) return false;
+		current = fixed;
+		return true;
 	}
 
 	// ---- reading ------------------------------------------------------------------------------------------------
@@ -454,6 +886,8 @@ public final class ActivityTracker
 
 	private Session touch(long now)
 	{
+		now = Math.max(lastSignal, now);
+		servicePause = false;
 		if (paused)
 		{
 			current.setPausedMs(current.getPausedMs() + Math.max(0, now - pausedAt));
@@ -477,9 +911,27 @@ public final class ActivityTracker
 	/** Routes a signal to the current session, or starts or switches to the activity it belongs to. */
 	private Session signal(String key, long now, Supplier<Session> create)
 	{
+		if (!key.startsWith("skill:"))
+		{
+			inventoryBoundary();
+		}
+		if (phaseUntil >= 0 && (now > phaseUntil || current == null
+			|| !key.equals("combat:") && !key.equals(current.getKey()))) endPhases();
+		if (phaseUntil >= 0 && key.equals("combat:") && current != null && current.getKills() > 0)
+		{
+			if (!phasePending())
+			{
+				dropCandidate();
+				candidate = named(key, "Combat", Kind.COMBAT, "Combat");
+				candidate.setStart(now);
+				candidateSignals = 0;
+			}
+			candidate.setEnd(now);
+			return candidate;
+		}
 		if (current != null && current.getKey().equals(key))
 		{
-			candidate = null;
+			dropCandidate();
 			return touch(now);
 		}
 		// A fight whose target was unknown at first takes the target's name once it is seen.
@@ -487,6 +939,7 @@ public final class ActivityTracker
 			&& !key.startsWith("skill:"))
 		{
 			Session named = create.get();
+			anonymousStart = false;
 			current.setKey(named.getKey());
 			current.setLabel(named.getLabel());
 			current.setKind(named.getKind());
@@ -497,7 +950,16 @@ public final class ActivityTracker
 		// One weak XP signal (teleport, bone bury, or unnamed combat) is not proof a paused trip is over.
 		boolean protectPausedFight = current != null && paused && current.getKind() != Kind.SKILLING
 			&& (key.startsWith("skill:") || key.equals("combat:"));
-		if (current == null || (!protectPausedFight && (paused || now - lastSignal >= SWITCH_QUIET)) || create == null)
+		boolean stray = strayKey(key, now);
+		if (!stray && candidate != null && candidate.getKey().equals(key) && candidate.getKind() == Kind.COMBAT
+			&& current != null && current.getKind() == Kind.BOSS && (paused || now - lastSignal >= SWITCH_QUIET))
+		{
+			// The boss is over after all. Keep what the new fight has recorded so far.
+			promote(now);
+			return current;
+		}
+		if (current == null || create == null
+			|| !stray && !protectPausedFight && (paused || now - lastSignal >= SWITCH_QUIET))
 		{
 			finish();
 			start(create == null ? named(key, key, Kind.COMBAT, key) : create.get(), now);
@@ -505,28 +967,37 @@ public final class ActivityTracker
 		}
 		if (candidate == null || !candidate.getKey().equals(key))
 		{
+			dropCandidate();
 			candidate = create.get();
 			candidate.setStart(now);
 			candidateSignals = 0;
 		}
 		candidate.setEnd(now);
-		if (++candidateSignals >= SWITCH_SIGNALS)
+		if (++candidateSignals >= SWITCH_SIGNALS && !stray)
 		{
-			Session next = candidate;
-			candidate = null;
-			finish();
-			current = next;
-			lastSignal = now;
-			lastActive = now;
-			signalSinceBank = true;
+			promote(now);
 			return current;
 		}
 		return candidate;
 	}
 
+	private void promote(long now)
+	{
+		Session next = candidate;
+		candidate = null;
+		finish();
+		start(next, next.getStart());
+		touch(now);
+	}
+
 	private void start(Session s, long now)
 	{
-		if (s.getKind() != Kind.SKILLING && slayerLeft >= 0)
+		servicePause = false;
+		if (s.getKind() == Kind.SKILLING)
+		{
+			target = null;
+		}
+		if (s.getKind() != Kind.SKILLING && slayerLeft > 0)
 		{
 			// The task count the game announced before this fight began.
 			s.setSlayerStart(slayerLeft);
@@ -535,6 +1006,7 @@ public final class ActivityTracker
 		}
 		s.setStart(now);
 		current = s;
+		anonymousStart = "combat:".equals(s.getKey());
 		paused = false;
 		lastSignal = now;
 		lastActive = now;
@@ -545,6 +1017,7 @@ public final class ActivityTracker
 
 	private void pause()
 	{
+		inventoryBoundary();
 		paused = true;
 		pausedAt = lastSignal;
 		bankOpenedAt = -1;
@@ -556,13 +1029,16 @@ public final class ActivityTracker
 		{
 			return;
 		}
+		servicePause = false;
+		phaseUntil = -1;
+		anonymousStart = false;
 		Session done = current;
 		done.setEnd(lastSignal);
 		current = null;
 		paused = false;
 		boolean worthKeeping = done.elapsed() >= minimumLength || done.getKills() > 0 || !done.getDrops().isEmpty()
-			|| done.getLaps() > 0;
-		if (worthKeeping)
+			|| done.getLaps() > 0 || !done.getCounts().isEmpty();
+		if (worthKeeping && !done.empty())
 		{
 			finished.accept(done);
 		}

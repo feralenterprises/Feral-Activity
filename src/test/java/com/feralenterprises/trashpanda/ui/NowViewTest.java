@@ -23,7 +23,7 @@ public class NowViewTest
         Gson gson = new Gson();
         drops = DropTable.load(gson);
         Art.load();
-        Theme.load(gson, drops);
+        Theme.load(drops);
     }
 
     private static Session fighting()
@@ -237,6 +237,7 @@ public class NowViewTest
         {
             Character account = new Character();
             Session s = fighting();
+            s.getXp().clear(); // Keep the XP bars out of it. They change on their own clock.
             long now = System.currentTimeMillis();
             com.feralenterprises.trashpanda.store.Records.Drop drop = new com.feralenterprises.trashpanda.store.Records.Drop();
             drop.setTime(now);
@@ -318,7 +319,8 @@ public class NowViewTest
             Runnable render = () -> view.show(s.copy(), State.ACTIVE, Map.of(), account);
             view.onRedraw(render);
             render.run();
-            click(findLabel(view.component(), "▸ More"));
+            assertNotNull("the cost is there before anything is opened", findLabel(view.component(), Ui.gp(5000)));
+            assertTrue(SessionOutputChecks.press(view.component(), "Supplies used (est.)"));
             assertNull(findLabel(view.component(), "Prayer potion"));
             assertNull(findLabel(view.component(), "Super restore"));
             assertTrue(findTooltip(view.component(), "Prayer potion").getToolTipText().contains("5 doses used"));
@@ -366,6 +368,71 @@ public class NowViewTest
             {
                 assertNotNull(e.getEncounter(), findTooltip(view.component(), e.getEncounter() + " · "));
             }
+        });
+    }
+
+    private static java.util.List<Ui.Bar> bars(java.awt.Container c)
+    {
+        java.util.List<Ui.Bar> found = new java.util.ArrayList<>();
+        for (java.awt.Component child : c.getComponents())
+        {
+            if (child instanceof Ui.Bar) found.add((Ui.Bar) child);
+            else if (child instanceof java.awt.Container) found.addAll(bars((java.awt.Container) child));
+        }
+        return found;
+    }
+
+    private static java.awt.image.BufferedImage paint(Ui.Bar bar)
+    {
+        bar.setSize(200, 16);
+        java.awt.image.BufferedImage image = new java.awt.image.BufferedImage(200, 16, java.awt.image.BufferedImage.TYPE_INT_RGB);
+        bar.paint(image.getGraphics());
+        return image;
+    }
+
+    @Test
+    public void barsGlowWhileGainingAndTurnGrayAfterAMinuteOrAPause() throws Exception
+    {
+        SwingUtilities.invokeAndWait(() ->
+        {
+            Character account = new Character();
+            Session s = fighting();
+            s.getXp().put("Slayer", 100L);
+            Map<String, Long> total = Map.of("Ranged", 12_050_000L, "Slayer", 6_000_000L);
+            long now = s.getEnd();
+            NowView view = new NowView(null, new net.runelite.client.game.SkillIconManager(), drops, id -> -1, id -> false);
+            view.show(s.copy(), State.ACTIVE, total, account, now);
+            assertTrue(bars(view.component()).stream().allMatch(b -> b.glow == Ui.Glow.GAINING));
+            s.getXp().merge("Ranged", 50L, Long::sum);
+            view.show(s.copy(), State.ACTIVE, total, account, now + 50_000);
+            view.show(s.copy(), State.ACTIVE, total, account, now + 70_000);
+            assertEquals(java.util.List.of(Ui.Glow.GAINING, Ui.Glow.IDLE),
+                bars(view.component()).stream().map(b -> b.glow).collect(java.util.stream.Collectors.toList()));
+            view.show(s.copy(), State.PAUSED, total, account, now + 71_000);
+            assertTrue(bars(view.component()).stream().allMatch(b -> b.glow == Ui.Glow.IDLE));
+
+            java.awt.Color gray = new java.awt.Color(paint(bars(view.component()).get(0)).getRGB(8, 8));
+            assertTrue(gray.toString(), Math.max(gray.getRed(), Math.max(gray.getGreen(), gray.getBlue()))
+                - Math.min(gray.getRed(), Math.min(gray.getGreen(), gray.getBlue())) < 40);
+        });
+        assertEquals(0, Ui.Bar.sweep(0), 0);
+        assertEquals(0.5, Ui.Bar.sweep(900), 0.001);
+        assertEquals("rests between passes", -1, Ui.Bar.sweep(2_500), 0);
+    }
+
+    @Test
+    public void deathsShowOnlyWhenThereAreSome() throws Exception
+    {
+        SwingUtilities.invokeAndWait(() ->
+        {
+            Character account = new Character();
+            Session s = fighting();
+            NowView view = new NowView(null, new net.runelite.client.game.SkillIconManager(), drops, id -> -1, id -> false);
+            view.show(s.copy(), State.ACTIVE, Map.of(), account);
+            assertNull(findLabel(view.component(), "Deaths"));
+            s.setDeaths(1);
+            view.show(s.copy(), State.ACTIVE, Map.of(), account);
+            assertNotNull(findLabel(view.component(), "Deaths"));
         });
     }
 }

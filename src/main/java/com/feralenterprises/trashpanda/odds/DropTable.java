@@ -26,6 +26,14 @@ public final class DropTable
 		private String group;
 		private int rolls = 1;
 		private String condition;
+		/** The dropped item this one is made from, or null. Rates are still per kill and include the parent's. */
+		private String per;
+
+		/** The parent drop already stands for this one in any "at least one drop" figure. */
+		public boolean chained()
+		{
+			return per != null;
+		}
 
 		public double perRoll()
 		{
@@ -68,11 +76,43 @@ public final class DropTable
 		private List<String> notModelled = new ArrayList<>();
 		private List<String> gaps = new ArrayList<>();
 
+		/** The bundled table supplies reference rates. KC alone is insufficient for the player's chance. */
+		public boolean variableOdds()
+		{
+			return TEAM_RATES.contains(encounter) || VARIABLE.containsKey(encounter);
+		}
+
+		/** What the player's own chance depends on, when the kill count alone cannot say. */
+		public String variesWith()
+		{
+			return VARIABLE.getOrDefault(encounter, "the team rules for this fight");
+		}
+
+		/** Drops that come straight from the kill. */
+		public List<Drop> direct()
+		{
+			return drops.stream().filter(d -> !d.chained()).collect(java.util.stream.Collectors.toList());
+		}
+
+		/** Drops that no other listed drop is made from: owning all of these implies owning the whole table. */
+		public List<Drop> finals()
+		{
+			return drops.stream().filter(d -> drops.stream().noneMatch(x -> d.name.equals(x.per)))
+				.collect(java.util.stream.Collectors.toList());
+		}
+
 		public Optional<Drop> drop(int itemId)
 		{
 			return drops.stream().filter(d -> d.id == itemId).findFirst();
 		}
 	}
+
+	private static final Set<String> TEAM_RATES = Set.of("Hueycoatl", "Nex", "The Nightmare", "Yama",
+		"Callisto", "Venenatis", "Vet'ion", "Scurrius");
+
+	/** One kill count covers rolls at several different rates. */
+	private static final Map<String, String> VARIABLE = Map.of("Doom of Mokhaiotl", "how deep you delve",
+		"The Mimic", "the casket tier and attempt");
 
 	private static final class Root
 	{
@@ -81,7 +121,10 @@ public final class DropTable
 
 	/** Names the game uses in chat or on NPCs that differ from the encounter name. */
 	private static final Map<String, String> ALIASES = Map.of(
+		"dawn", "grotesqueguardians",
 		"dusk", "grotesqueguardians",
+		"doomofmokhaiotlshielded", "doomofmokhaiotl",
+		"doomofmokhaiotlburrowed", "doomofmokhaiotl",
 		"brandathefirequeen", "royaltitans",
 		"eldrictheiceking", "royaltitans",
 		"tormenteddemon", "tormenteddemons",
@@ -156,6 +199,11 @@ public final class DropTable
 	public static String slug(String name)
 	{
 		return name.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "-").replaceAll("^-|-$", "");
+	}
+
+	public static boolean isMoon(String name)
+	{
+		return MOONS.contains(key(name));
 	}
 
 	public Optional<Encounter> find(String name)

@@ -88,86 +88,123 @@ final class Ui
 
 	// ---- components ---------------------------------------------------------------------------------------------
 
-	static JLabel label(String text, Font font, Color color)
+	/** One line in the game's lettering. A line without enough room ends in dots and says the rest when pointed at. */
+	static class Text extends JLabel
 	{
-		JLabel l = new JLabel(text);
-		l.setFont(font);
-		l.setForeground(color);
-		return l;
-	}
+		private boolean cut;
 
-	/**
-	 * Lets a one-line label shrink: when there is no room it ends in "…" and the full text moves to the tooltip, so a
-	 * long item or boss name never pushes the panel wider or hides the number beside it.
-	 */
-	static JLabel fit(JLabel source)
-	{
-		JLabel l = new Fit(source.getText());
-		l.setFont(source.getFont());
-		l.setForeground(source.getForeground());
-		l.setIcon(source.getIcon());
-		return l;
-	}
-
-	private static final class Fit extends JLabel
-	{
-		private final String full;
-
-		Fit(String text)
+		Text(String text, Font font, Color color)
 		{
 			super(text);
-			full = text;
+			setFont(font);
+			setForeground(color);
 		}
 
-		@Override
-		public java.awt.Dimension getMinimumSize()
+		Text centred()
 		{
-			return new java.awt.Dimension(10, super.getPreferredSize().height);
+			setHorizontalAlignment(CENTER);
+			return this;
 		}
 
-		@Override
-		public void setBounds(int x, int y, int w, int h)
+		int icon()
+		{
+			return getIcon() == null ? 0 : getIcon().getIconWidth() + 4;
+		}
+
+		@Override public JToolTip createToolTip()
+		{
+			return new Tip(this);
+		}
+
+		@Override public Dimension getPreferredSize()
+		{
+			Insets in = getInsets();
+			return new Dimension(in.left + in.right + icon() + Type.width(getFont(), getText()) + 1,
+				in.top + in.bottom + Math.max(Type.leading(getFont()), getIcon() == null ? 0 : getIcon().getIconHeight()));
+		}
+
+		@Override public Dimension getMinimumSize()
+		{
+			return new Dimension(10, getPreferredSize().height);
+		}
+
+		@Override public void setBounds(int x, int y, int w, int h)
 		{
 			super.setBounds(x, y, w, h);
-			java.awt.FontMetrics fm = getFontMetrics(getFont());
-			int room = w - (getIcon() == null ? 0 : getIcon().getIconWidth() + getIconTextGap());
-			String shown = full;
-			if (room > 0 && fm.stringWidth(full) > room)
-			{
-				while (shown.length() > 1 && fm.stringWidth(shown + "…") > room)
-				{
-					shown = shown.substring(0, shown.length() - 1);
-				}
-				shown = shown.trim() + "…";
-			}
-			if (!shown.equals(getText()))
-			{
-				setText(shown);
-				setToolTipText(shown.equals(full) ? null : full);
-			}
+			boolean tight = w > 0 && getPreferredSize().width > w + 1;
+			if (tight == cut) return;
+			cut = tight;
+			setToolTipText(cut ? getText() : null);
 		}
 
-		@Override
-		public java.awt.Dimension getPreferredSize()
+		@Override protected void paintComponent(Graphics graphics)
 		{
-			java.awt.Dimension d = super.getPreferredSize();
-			d.width = getFontMetrics(getFont()).stringWidth(full) + (getIcon() == null ? 0
-				: getIcon().getIconWidth() + getIconTextGap());
-			return d;
+			Graphics2D g = Kit.brush(graphics);
+			Insets in = getInsets();
+			int x = in.left, h = getHeight() - in.top - in.bottom, room = getWidth() - in.left - in.right - icon();
+			if (getIcon() != null) getIcon().paintIcon(this, g, x, in.top + (h - getIcon().getIconHeight()) / 2);
+			x += icon();
+			String line = Type.fit(getFont(), getText(), room);
+			int spare = room - Type.width(getFont(), line);
+			if (getHorizontalAlignment() == CENTER) x += spare / 2;
+			else if (getHorizontalAlignment() == RIGHT) x += spare;
+			Type.draw(g, getFont(), line, x, Type.middle(getFont(), in.top, h), getForeground());
+			g.dispose();
 		}
 	}
 
-	/** A label that wraps onto several lines within the sidebar. */
-	static JLabel wrap(String text, Font font, Color color, int width)
+	/** Text over as many lines as it needs. On parchment it has no shadow. */
+	static final class Words extends Text implements Stack.Tall
 	{
-		String safe = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
-		return label("<html><div style='width:" + width + "px'>" + safe + "</div></html>", font, color);
+		private final boolean ink;
+
+		Words(String text, Font font, Color color)
+		{
+			super(text, font, color);
+			ink = color == Art.INK || color == Art.INK_TITLE;
+		}
+
+		@Override public int heightFor(int width)
+		{
+			return Type.wrap(getFont(), getText(), width).size() * Type.leading(getFont());
+		}
+
+		@Override public Dimension getPreferredSize()
+		{
+			int wide = getWidth() > 0 ? getWidth() : 180;
+			return new Dimension(wide, heightFor(wide));
+		}
+
+		@Override protected void paintComponent(Graphics graphics)
+		{
+			Graphics2D g = Kit.brush(graphics);
+			int y = 0, lead = Type.leading(getFont());
+			for (String line : Type.wrap(getFont(), getText(), getWidth()))
+			{
+				int x = getHorizontalAlignment() == CENTER ? (getWidth() - Type.width(getFont(), line)) / 2 : 0;
+				int base = Type.middle(getFont(), y, lead);
+				if (ink) Type.ink(g, getFont(), line, x, base, getForeground());
+				else Type.draw(g, getFont(), line, x, base, getForeground());
+				y += lead;
+			}
+			g.dispose();
+		}
+	}
+
+	static Text label(String text, Font font, Color color)
+	{
+		return new Text(text, font, color);
+	}
+
+	static Text wrap(String text, Font font, Color color)
+	{
+		return new Words(text, font, color);
 	}
 
 	/** Text on the left, a value on the right. */
 	static JPanel row(String left, String right, Color rightColor)
 	{
-		return row(label(left, Art.small(), Art.MUTED), label(right, Art.small(), rightColor));
+		return row(label(left, Art.small(), Art.LABEL), label(right, Art.small(), rightColor));
 	}
 
 	static JPanel row(JComponent left, JComponent right)
@@ -179,23 +216,47 @@ final class Ui
 		return p;
 	}
 
-	/** Labelled figure in a small tile: two or three of these share a row. */
+	/** A figure on a stone: what it is, how much, and a remark. Two or three of these share a row. */
 	static JPanel tile(String caption, String value, String sub, Color color)
 	{
-		JPanel p = new Plaque("stone", "dim", new GridLayout(sub == null ? 2 : 3, 1, 0, 0));
-		p.setBorder(new EmptyBorder(5, 8, 5, 6));
-		p.add(label(caption, Art.small(), Art.FAINT));
-		p.add(label(value, Art.bold(), color));
-		if (sub != null)
+		JPanel p = new JPanel(null)
 		{
-			p.add(label(sub, Art.small(), Art.MUTED));
-		}
+			@Override public void doLayout()
+			{
+				int y = 6, spare = getHeight() - getPreferredSize().height;
+				y += spare / 2;
+				for (Component c : getComponents())
+				{
+					int h = c.getPreferredSize().height;
+					c.setBounds(3, y, getWidth() - 6, h);
+					y += h + 1;
+				}
+			}
+
+			@Override public Dimension getPreferredSize()
+			{
+				int h = 11;
+				for (Component c : getComponents()) h += c.getPreferredSize().height + 1;
+				return new Dimension(60, h);
+			}
+
+			@Override protected void paintComponent(Graphics graphics)
+			{
+				Graphics2D g = Kit.brush(graphics);
+				Kit.KIT.lit(g, look -> Kit.KIT.art.button(g, 0, 0, getWidth(), getHeight(), false, false, look));
+				g.dispose();
+			}
+		};
+		p.setOpaque(false);
+		p.add(label(caption, Art.small(), Art.LABEL).centred());
+		p.add(label(value, Type.width(Art.bold(), value) < 56 ? Art.bold() : Art.small(), color).centred());
+		if (sub != null) p.add(label(sub, Art.small(), Art.MUTED).centred());
 		return p;
 	}
 
 	static JPanel tiles(JComponent... tiles)
 	{
-		JPanel p = new JPanel(new GridLayout(1, tiles.length, 4, 0));
+		JPanel p = new JPanel(new GridLayout(1, tiles.length, 2, 0));
 		p.setOpaque(false);
 		for (JComponent t : tiles)
 		{
@@ -204,93 +265,70 @@ final class Ui
 		return p;
 	}
 
-	/** A small badge on a silver pill tinted to {@code color}. */
-	static JLabel chip(String text, Color color)
+	/** Progress in the game's own green and grey, filled to {@code value} (0..1). */
+	static JComponent bar(double value, String text)
 	{
-		JLabel l = new JLabel(text)
-		{
-			@Override
-			protected void paintComponent(Graphics g)
-			{
-				Graphics2D g2 = Paint.smooth(g);
-				Art.stretch(g2, Art.pill(color), 0, 0, getWidth(), getHeight());
-				g2.setFont(getFont());
-				FontMetrics fm = g2.getFontMetrics();
-				int y = (getHeight() + fm.getAscent() - fm.getDescent()) / 2;
-				g2.setColor(new Color(255, 255, 255, 60));
-				g2.drawString(getText(), (getWidth() - fm.stringWidth(getText())) / 2f, y + 1);
-				g2.setColor(new Color(0x1A120A));
-				g2.drawString(getText(), (getWidth() - fm.stringWidth(getText())) / 2f, y);
-				g2.dispose();
-			}
-		};
-		l.setFont(Art.small());
-		l.setBorder(new EmptyBorder(3, 9, 3, 9));
-		return l;
+		return new Bar(value, text, Glow.PLAIN);
 	}
 
-	/** A painted bar in a bronze trough, filled to {@code value} (0..1) with the fill closest to {@code color}. */
-	static JComponent bar(double value, Color color, String text, double... markers)
-	{
-		JComponent c = new JComponent()
-		{
-			@Override
-			protected void paintComponent(Graphics g)
-			{
-				Graphics2D g2 = Paint.smooth(g);
-				int w = getWidth();
-				int h = getHeight();
-				Art.stretch(g2, Art.TROUGH, 0, 0, w, h);
-				int inset = Math.max(2, h / 7);
-				int fw = (int) Math.round(Math.max(0, Math.min(1, value)) * (w - 2 * inset));
-				if (fw > 0)
-				{
-					int fh = h - 2 * inset;
-					Graphics2D clip = (Graphics2D) g2.create();
-					clip.clipRect(inset, inset, fw, fh);
-					Art.stretch(clip, Art.barFill(color), inset, inset, Math.max(fw, fh), fh);
-					clip.dispose();
-				}
-				g2.setColor(new Color(255, 240, 200, 90));
-				for (double m : markers)
-				{
-					int x = inset + (int) Math.round(m * (w - 2 * inset));
-					g2.drawLine(x, inset + 1, x, h - inset - 2);
-				}
-				if (text != null)
-				{
-					g2.setFont(Art.small());
-					FontMetrics fm = g2.getFontMetrics();
-					Paint.centred(g2, text, w / 2f, (h + fm.getAscent() - fm.getDescent()) / 2f, Art.TEXT);
-				}
-				g2.dispose();
-			}
-		};
-		c.setPreferredSize(new Dimension(10, text == null ? 10 : 16));
-		c.setMinimumSize(c.getPreferredSize());
-		return c;
-	}
+	enum Glow { PLAIN, GAINING, IDLE }
 
-	/**
-	 * A figure with a painted bar: a big number on the left, a title and a note beside it, and the bar underneath.
-	 */
-	static JComponent meter(String big, Color bigColor, String title, String note, double value, Color barColor,
-		String barText, double... markers)
+	static final class Bar extends JComponent
 	{
-		Stack s = Stack.column(3);
-		JLabel number = label(big, Art.big(18f), bigColor);
-		number.setPreferredSize(new Dimension(Math.max(56, number.getPreferredSize().width + 4), 30));
-		JPanel words = new JPanel(new GridLayout(2, 1));
-		words.setOpaque(false);
-		words.add(label(title, Art.bold(), Art.TEXT));
-		words.add(label(note, Art.small(), Art.MUTED));
-		JPanel top = new JPanel(new BorderLayout(6, 0));
-		top.setOpaque(false);
-		top.add(number, BorderLayout.WEST);
-		top.add(words, BorderLayout.CENTER);
-		s.add(top);
-		s.add(bar(value, barColor, barText, markers));
-		return s;
+		/** One soft pass of light, then a rest. */
+		private static final long CYCLE = 4_000, SWEEP = 1_800;
+		private final double value;
+		final String text;
+		final Glow glow;
+
+		Bar(double value, String text, Glow glow)
+		{
+			this.value = Math.max(0, Math.min(1, value));
+			this.text = text;
+			this.glow = glow;
+			setPreferredSize(new Dimension(10, 18));
+			setMinimumSize(getPreferredSize());
+			getAccessibleContext();
+		}
+
+		/** Where the light is, from 0 to 1 along the fill, or -1 while it rests. */
+		static double sweep(long millis)
+		{
+			long at = Math.floorMod(millis, CYCLE);
+			return at < SWEEP ? at / (double) SWEEP : -1;
+		}
+
+		@Override
+		protected void paintComponent(Graphics graphics)
+		{
+			Graphics2D g = Kit.brush(graphics);
+			int w = getWidth(), h = getHeight(), full = (int) Math.round((w - 2) * value);
+			g.setColor(Color.BLACK);
+			g.fillRect(0, 0, w, h);
+			Kit.KIT.art.progress(g, 1, 1, w - 2, h - 2, value);
+			g.setColor(new Color(0, 0, 0, 90));
+			g.fillRect(1 + full, 1, w - 2 - full, h - 2);
+			double at = glow == Glow.GAINING && !Kit.KIT.motion.still() ? sweep(System.currentTimeMillis()) : -1;
+			if (glow == Glow.IDLE)
+			{
+				g.setColor(new Color(112, 112, 112, 232));
+				g.fillRect(1, 1, full, h - 2);
+			}
+			else if (at >= 0)
+			{
+				Graphics2D clip = (Graphics2D) g.create();
+				clip.clipRect(1, 1, full, h - 2);
+				float mid = (float) (1 - 26 + at * (full + 52));
+				Color none = new Color(255, 255, 220, 0);
+				clip.setPaint(new LinearGradientPaint(mid - 26, 0, mid + 26, 0, new float[]{0, .5f, 1},
+					new Color[]{none, new Color(255, 255, 220, 105), none}));
+				clip.fillRect(1, 1, full, h - 2);
+				clip.dispose();
+			}
+			if (text != null) Type.centre(g, Type.SMALL, Type.fit(Type.SMALL, text, w - 6), w / 2, Type.middle(Type.SMALL, 0, h),
+				glow == Glow.IDLE ? Art.MUTED : Art.TEXT);
+			g.dispose();
+		}
 	}
 
 	/** A heading that shows or hides its content when clicked; the caller keeps the state across redraws. */
@@ -299,15 +337,8 @@ final class Ui
 		Stack s = Stack.column(4);
 		JLabel head = heading((open ? "▾ " : "▸ ") + title);
 		head.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-		head.setToolTipText(open ? "Hide" : "Show more");
-		head.addMouseListener(new MouseAdapter()
-		{
-			@Override
-			public void mouseClicked(MouseEvent e)
-			{
-				toggle.run();
-			}
-		});
+		head.setToolTipText(open ? "Hide" : "Show");
+		clickable(head, toggle);
 		s.add(head);
 		if (open)
 		{
@@ -316,45 +347,71 @@ final class Ui
 		return s;
 	}
 
-	/** A small line chart of recent values, the latest on the right and highlighted. */
+	/** One line with its total. With something behind it, an arrow shows that a click opens it. */
+	static JComponent fold(String title, String value, Color tone, boolean opens, boolean open, Runnable toggle)
+	{
+		JPanel line = new JPanel(new BorderLayout(4, 0))
+		{
+			@Override protected void paintComponent(Graphics graphics)
+			{
+				Graphics2D g = Kit.brush(graphics);
+				Widgets.sunk(g, getWidth(), getHeight());
+				boolean hot = Boolean.TRUE.equals(getClientProperty("hot")) || hasFocus();
+				if (hot)
+				{
+					g.setColor(new Color(255, 255, 255, 22));
+					g.fillRect(1, 1, getWidth() - 2, getHeight() - 2);
+				}
+				for (int i = 0; opens && i < 4; i++)
+				{
+					g.setColor(hot ? Art.TEXT : Art.LABEL);
+					if (open) g.fillRect(6 + i, 9 + i, 8 - 2 * i, 1);
+					else g.fillRect(8 + i, 7 + i, 1, 8 - 2 * i);
+				}
+				g.dispose();
+			}
+		};
+		line.setOpaque(false);
+		line.setBorder(new EmptyBorder(4, opens ? 18 : 6, 5, 6));
+		line.add(label(title, Art.small(), Art.LABEL), BorderLayout.CENTER);
+		line.add(label(value, Art.small(), tone), BorderLayout.EAST);
+		line.getAccessibleContext().setAccessibleName(title + ", " + value + (opens ? open ? ". Click to hide" : ". Click to show what was used" : ""));
+		if (opens) clickable(line, toggle);
+		return line;
+	}
+
+	/** A small line of recent values, the latest on the right. */
 	static JComponent sparkline(java.util.List<Double> values, Color color)
 	{
 		JComponent c = new JComponent()
 		{
 			@Override
-			protected void paintComponent(Graphics g)
+			protected void paintComponent(Graphics graphics)
 			{
 				if (values.size() < 2)
 				{
 					return;
 				}
-				Graphics2D g2 = Paint.smooth(g);
-				int w = getWidth() - 6;
-				int h = getHeight() - 6;
+				Graphics2D g = Kit.brush(graphics);
+				int w = getWidth() - 7, h = getHeight() - 7;
 				double max = values.stream().mapToDouble(Double::doubleValue).max().orElse(1);
 				double min = values.stream().mapToDouble(Double::doubleValue).min().orElse(0);
 				double span = Math.max(1e-9, max - min);
-				java.awt.geom.Path2D.Double p = new java.awt.geom.Path2D.Double();
-				for (int i = 0; i < values.size(); i++)
+				int[] x = new int[values.size()], y = new int[values.size()];
+				for (int i = 0; i < x.length; i++)
 				{
-					double x = 3 + w * i / (double) (values.size() - 1);
-					double y = 3 + h - h * (values.get(i) - min) / span;
-					if (i == 0)
-					{
-						p.moveTo(x, y);
-					}
-					else
-					{
-						p.lineTo(x, y);
-					}
+					x[i] = 3 + w * i / (x.length - 1);
+					y[i] = 3 + (int) Math.round(h - h * (values.get(i) - min) / span);
 				}
-				g2.setStroke(new BasicStroke(1.5f));
-				g2.setColor(Paint.alpha(color, 200));
-				g2.draw(p);
-				double ly = 3 + h - h * (values.get(values.size() - 1) - min) / span;
-				g2.setColor(Art.GOLD);
-				g2.fillOval(3 + w - 3, (int) ly - 3, 6, 6);
-				g2.dispose();
+				g.setColor(new Color(0, 0, 0, 120));
+				g.translate(1, 1);
+				g.drawPolyline(x, y, x.length);
+				g.translate(-1, -1);
+				g.setColor(color);
+				g.drawPolyline(x, y, x.length);
+				g.setColor(Art.GOLD);
+				g.fillRect(x[x.length - 1] - 1, y[x.length - 1] - 1, 3, 3);
+				g.dispose();
 			}
 		};
 		c.setPreferredSize(new Dimension(10, 30));
@@ -362,131 +419,171 @@ final class Ui
 		return c;
 	}
 
-	/** A section heading in gold small caps with a fading rule after it. */
+	/** An orange heading with a line cut into the stone on both sides. */
 	static JLabel heading(String text)
 	{
-		JLabel l = new JLabel(text.toUpperCase())
+		return new Text(text, Art.bold(), Art.LABEL)
 		{
-			@Override
-			protected void paintComponent(Graphics g)
+			@Override public Dimension getPreferredSize()
 			{
-				Graphics2D g2 = Paint.smooth(g);
-				g2.setFont(getFont());
-				FontMetrics fm = g2.getFontMetrics();
-				int y = fm.getAscent() + 2;
-				Paint.engraved(g2, getText(), 0, y, Theme.accent());
-				int x = fm.stringWidth(getText()) + 6;
-				int ly = y - fm.getAscent() / 2 + 1;
-				int dh = 12;
-				Art.divider(g2, x, ly - dh / 2, getWidth() - x, dh);
-				g2.dispose();
+				return new Dimension(180, 22);
+			}
+
+			@Override protected void paintComponent(Graphics graphics)
+			{
+				Graphics2D g = Kit.brush(graphics);
+				boolean folds = text.startsWith("▾ ") || text.startsWith("▸ "), hot = Boolean.TRUE.equals(getClientProperty("hot"));
+				String line = Type.fit(Type.BOLD, folds ? text.substring(2) : text, getWidth() - (folds ? 34 : 8));
+				int w = getWidth(), left = (w - Type.width(Type.BOLD, line)) / 2 - 7, y = Type.middle(Type.BOLD, 2, 20);
+				if (left > 4)
+				{
+					Kit.groove(g, 0, 12, left);
+					Kit.groove(g, w - left + (folds ? 11 : 0), 12, left - (folds ? 11 : 0));
+				}
+				Color ink = hot || hasFocus() ? Art.TEXT : Art.LABEL;
+				Type.centre(g, Type.BOLD, line, w / 2, y, ink);
+				// A small arrow says that there is more, or that it can go away.
+				for (int pass = 1; folds && pass >= 0; pass--)
+				{
+					g.setColor(pass == 1 ? Color.BLACK : ink);
+					int x = w - left + pass, top = 9 + pass;
+					for (int i = 0; i < 4; i++)
+					{
+						if (text.startsWith("▾")) g.fillRect(x + i, top + i + 1, 8 - 2 * i, 1);
+						else g.fillRect(x + 2 + i, top + i - 1, 1, 8 - 2 * i);
+					}
+				}
+				g.dispose();
 			}
 		};
-		l.setFont(Art.small());
-		l.setForeground(Art.GOLD);
-		l.setBorder(new EmptyBorder(2, 0, 2, 0));
-		return l;
 	}
 
-	/** A wooden plaque button that brightens on hover and sinks when pressed. */
+	/** A stone button. */
 	static JButton button(String text, Runnable action)
 	{
-		JButton b = new JButton(text)
-		{
-			@Override
-			protected void paintComponent(Graphics g)
-			{
-				ButtonModel m = getModel();
-				String state = m.isPressed() ? "dark" : m.isRollover() ? "light" : "normal";
-				Art.nine((Graphics2D) g, Art.plaque("wood", state), Art.PLAQUE_CORNER, 0, 0, getWidth(), getHeight(),
-					true);
-				Graphics2D g2 = Paint.smooth(g);
-				g2.setFont(getFont());
-				FontMetrics fm = g2.getFontMetrics();
-				int y = (getHeight() + fm.getAscent() - fm.getDescent()) / 2 + (m.isPressed() ? 1 : 0);
-				Paint.centred(g2, getText(), getWidth() / 2f, y, Art.TEXT);
-				g2.dispose();
-			}
-		};
-		b.setFont(Art.small());
-		b.setContentAreaFilled(false);
-		b.setBorderPainted(false);
-		b.setFocusPainted(false);
-		b.setRolloverEnabled(true);
-		b.setOpaque(false);
-		b.setBorder(new EmptyBorder(5, 12, 5, 12));
-		b.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-		b.addActionListener(e -> action.run());
-		return b;
+		return new Slab(text, action);
 	}
 
-	/** A panel painted as one of the plaques; clickable rows brighten it on hover. */
-	static class Plaque extends JPanel
+	private static final class Slab extends Tap implements Stack.Tall
 	{
-		private final String material;
-		private final String state;
-		private boolean hover;
-
-		Plaque(String material, String state, LayoutManager layout)
+		Slab(String text, Runnable action)
 		{
-			super(layout);
-			this.material = material;
-			this.state = state;
-			setOpaque(false);
+			super(Kit.KIT, text, action);
+			setPreferredSize(new Dimension(90, 26));
 		}
 
-		void hover(boolean on)
+		@Override public int heightFor(int width)
 		{
-			hover = on;
-			repaint();
+			return 26;
+		}
+
+		@Override void draw(Graphics2D g, int w, int h)
+		{
+			ui.lit(g, look -> ui.art.button(g, 0, 0, w, h, false, hot(), look));
+			Font font = Type.width(Type.PLAIN, getText()) <= w - 10 ? Type.PLAIN : Type.SMALL;
+			Type.centre(g, font, Type.fit(font, getText(), w - 8), w / 2, Type.middle(font, 0, h), hot() ? Kit.WHITE : Kit.ORANGE);
+			if (ringed()) Kit.ring(g, 3, 3, w - 6, h - 6);
+		}
+	}
+
+	/** One line of a list that opens when clicked. */
+	static final class Entry extends JPanel
+	{
+		Entry(LayoutManager layout)
+		{
+			super(layout);
+			setOpaque(false);
+			setBorder(new EmptyBorder(4, 4, 5, 4));
 		}
 
 		@Override
-		protected void paintComponent(Graphics g)
+		protected void paintComponent(Graphics graphics)
 		{
-			String s = hover ? ("dim".equals(state) ? "dark" : "light") : state;
-			Art.nine((Graphics2D) g, Art.plaque(material, s), Art.PLAQUE_CORNER, 0, 0, getWidth(), getHeight(), true);
+			Graphics2D g = Kit.brush(graphics);
+			if (Boolean.TRUE.equals(getClientProperty("hot")) || hasFocus())
+			{
+				g.setColor(new Color(255, 255, 255, 18));
+				g.fillRect(0, 0, getWidth(), getHeight());
+			}
+			Kit.groove(g, 0, getHeight() - 2, getWidth());
+			g.dispose();
 		}
 	}
 
-	/** Highlights a component on hover and runs an action on a left click. */
+	/** Whoever had the keyboard before a line in this panel took it, usually the game. */
+	private static Component typist;
+
+	/** Remembers who to give the keyboard back to. */
+	static void borrows(JTextField field)
+	{
+		field.addFocusListener(new java.awt.event.FocusAdapter()
+		{
+			@Override public void focusGained(java.awt.event.FocusEvent e)
+			{
+				Component from = e.getOppositeComponent();
+				if (from != null && SwingUtilities.getAncestorOfClass(TrashPandaPanel.class, from) == null) typist = from;
+			}
+		});
+	}
+
+	/** Before a line that is being typed in goes away. Swing would pass the keyboard to the next button instead. */
+	static void giveBack(Component leaving)
+	{
+		Component owner = KeyboardFocusManager.getCurrentKeyboardFocusManager().getFocusOwner();
+		if (owner == null || !SwingUtilities.isDescendingFrom(owner, leaving)) return;
+		Component to = typist;
+		typist = null;
+		if (to == null || !to.isShowing() || !to.requestFocusInWindow())
+			KeyboardFocusManager.getCurrentKeyboardFocusManager().clearFocusOwner();
+	}
+
+	/** Lights up under the pointer, and runs an action on a left click or from the keyboard. */
 	static void clickable(JComponent c, Runnable action)
 	{
+		Runnable click = () ->
+		{
+			Kit.KIT.click.run();
+			action.run();
+		};
+		c.setFocusable(true);
+		for (String key : new String[]{"ENTER", "SPACE"}) c.getInputMap().put(KeyStroke.getKeyStroke(key), "activate");
+		c.getActionMap().put("activate", new AbstractAction()
+		{
+			@Override public void actionPerformed(java.awt.event.ActionEvent e) { click.run(); }
+		});
+		c.addFocusListener(new java.awt.event.FocusAdapter()
+		{
+			@Override public void focusGained(java.awt.event.FocusEvent e)
+			{
+				c.scrollRectToVisible(new Rectangle(0, 0, c.getWidth(), c.getHeight()));
+				c.repaint();
+			}
+			@Override public void focusLost(java.awt.event.FocusEvent e) { c.repaint(); }
+		});
 		c.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		c.addMouseListener(new MouseAdapter()
 		{
 			@Override
 			public void mouseClicked(MouseEvent e)
 			{
-				if (SwingUtilities.isLeftMouseButton(e))
+				if (e.getButton() == MouseEvent.NOBUTTON || SwingUtilities.isLeftMouseButton(e))
 				{
-					action.run();
+					click.run();
 				}
 			}
 
 			@Override
 			public void mouseEntered(MouseEvent e)
 			{
-				hover(true);
+				c.putClientProperty("hot", true);
+				c.repaint();
 			}
 
 			@Override
 			public void mouseExited(MouseEvent e)
 			{
-				hover(false);
-			}
-
-			private void hover(boolean on)
-			{
-				if (c instanceof Plaque)
-				{
-					((Plaque) c).hover(on);
-				}
-				else
-				{
-					c.setBackground(on ? Art.CARD_HOVER : Art.CARD);
-					c.repaint();
-				}
+				c.putClientProperty("hot", false);
+				c.repaint();
 			}
 		});
 	}

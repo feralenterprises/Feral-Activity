@@ -14,7 +14,7 @@ import lombok.Value;
  *   <li>PARTIAL: only the kills the plugin watched are known; earlier kills are not counted as failed attempts;</li>
  *   <li>UNKNOWN: no kills observed and no log; only the boss's own rates can be shown.</li>
  * </ul>
- * Chances that depend only on a kill count (next kill, by kill count N) are always available.
+ * For variable team rates, keep the observed counts and use -1 for unavailable chances and milestones.
  */
 @Value
 public class BossOdds
@@ -100,9 +100,13 @@ public class BossOdds
 	{
 		Evidence ev = b.logImported() ? Evidence.VERIFIED : b.getTrackedKills() > 0 ? Evidence.PARTIAL
 			: Evidence.UNKNOWN;
-		int window = ev == Evidence.VERIFIED ? Math.max(0, b.kc()) : ev == Evidence.PARTIAL ? b.getTrackedKills() : 0;
+		// The Loot Tracker's kills and drops come from the same record, so they can be weighed against each other.
+		boolean past = ev != Evidence.VERIFIED && b.pastKills() > b.getTrackedKills();
+		if (past) ev = Evidence.PARTIAL;
+		int window = ev == Evidence.VERIFIED ? Math.max(0, b.kc()) : past ? b.pastKills()
+			: ev == Evidence.PARTIAL ? b.getTrackedKills() : 0;
 		// The plugin saw every kill when the game's count matches its own: then a streak with no drop is exact.
-		boolean sawAll = b.getGameKc() >= 0 && b.getGameKc() <= b.getTrackedKills();
+		boolean sawAll = b.getGameKc() >= 0 && b.getGameKc() <= window;
 		List<Drop> drops = e.getDrops();
 		List<Row> rows = new ArrayList<>();
 		long received = 0;
@@ -110,25 +114,43 @@ public class BossOdds
 		int lastAny = 0;
 		for (Drop d : drops)
 		{
-			long inWindow = ev == Evidence.VERIFIED ? b.received(d.getId()) : b.observed(d.getId(), false);
-			received += inWindow;
+			long inWindow = ev == Evidence.VERIFIED ? b.received(d.getId())
+				: past ? b.confirmed(d.getId()) : b.observed(d.getId(), false);
 			long logged = b.getLogged().getOrDefault(d.getId(), 0);
-			loggedTotal += logged;
 			int last = b.lastObserved(d.getId()).orElse(0);
-			lastAny = Math.max(lastAny, last);
-			Streak s = streak(ev, b, last, logged, sawAll);
+			if (!d.chained())
+			{
+				received += inWindow;
+				loggedTotal += logged;
+				lastAny = Math.max(lastAny, last);
+			}
+			Streak s = streak(ev, b, last, logged, sawAll, past && inWindow == 0 ? window : b.getTrackedKills());
+			if (e.variableOdds())
+			{
+				rows.add(new Row(d, b.received(d.getId()), inWindow, source(b, d.getId()), -1, 0, DryKind.UNKNOWN, -1));
+				continue;
+			}
 			List<Drop> one = List.of(d);
 			rows.add(new Row(d, b.received(d.getId()), inWindow, source(b, d.getId()), DropOdds.chanceAny(one, kc),
 				s.dry, s.kind, DropOdds.killsFor(one, 0.9)));
 		}
-		Streak all = streak(ev, b, lastAny, ambiguousHistory ? Math.max(1, loggedTotal) : loggedTotal, sawAll);
-		double expected = DropOdds.expected(drops, window);
-		double perKill = DropOdds.perKillAny(drops);
-		return new BossOdds(e, ev, kc, window, rows, perKill, DropOdds.chanceAny(drops, kc), expected, received,
+		if (e.variableOdds())
+		{
+			return new BossOdds(e, ev, kc, window, rows, -1, -1, -1, received, -1,
+				0, DryKind.UNKNOWN, -1, -1, -1, -1, -1);
+		}
+		Streak all = streak(ev, b, lastAny, ambiguousHistory ? Math.max(1, loggedTotal) : loggedTotal, sawAll,
+			past && received == 0 ? window : b.getTrackedKills());
+		// An item made from another drop is the same piece of luck. Count it once.
+		List<Drop> direct = e.direct();
+		List<Drop> finals = e.finals();
+		double expected = DropOdds.expected(direct, window);
+		double perKill = DropOdds.perKillAny(direct);
+		return new BossOdds(e, ev, kc, window, rows, perKill, DropOdds.chanceAny(direct, kc), expected, received,
 			window > 0 ? DropOdds.luck(received, expected) : -1, all.dry, all.kind,
-			all.kind == DryKind.UNKNOWN ? 1 : DropOdds.dryChance(drops, all.dry), perKill > 0 ? 1 / perKill : 0,
-			drops.size() <= 12 ? DropOdds.chanceAll(drops, kc) : -1, DropOdds.killsFor(drops, 0.5),
-			DropOdds.killsFor(drops, 0.9));
+			all.kind == DryKind.UNKNOWN ? 1 : DropOdds.dryChance(direct, all.dry), perKill > 0 ? 1 / perKill : 0,
+			finals.size() <= 12 ? DropOdds.chanceAll(finals, kc) : -1, DropOdds.killsFor(direct, 0.5),
+			DropOdds.killsFor(direct, 0.9));
 	}
 
 	private static final class Streak
@@ -147,7 +169,8 @@ public class BossOdds
 	 * Kills since the last drop. Exact when a dated drop was seen, or when no drop was ever received over a fully
 	 * known history; a lower bound (kills watched without one) when earlier history is not known.
 	 */
-	private static Streak streak(Evidence ev, Boss b, int lastObservedKill, long logged, boolean sawAll)
+	private static Streak streak(Evidence ev, Boss b, int lastObservedKill, long logged, boolean sawAll,
+		int watched)
 	{
 		if (lastObservedKill > 0)
 		{
@@ -157,10 +180,10 @@ public class BossOdds
 		{
 			return new Streak(b.kc(), DryKind.EXACT);
 		}
-		if (b.getTrackedKills() > 0)
+		if (watched > 0)
 		{
 			boolean exact = ev == Evidence.PARTIAL && sawAll;
-			return new Streak(b.getTrackedKills(), exact ? DryKind.EXACT : DryKind.AT_LEAST);
+			return new Streak(watched, exact ? DryKind.EXACT : DryKind.AT_LEAST);
 		}
 		return new Streak(0, DryKind.UNKNOWN);
 	}

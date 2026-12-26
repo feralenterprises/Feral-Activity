@@ -3,10 +3,15 @@ package com.feralenterprises.trashpanda.log;
 import com.feralenterprises.trashpanda.odds.DropTable;
 import com.feralenterprises.trashpanda.store.Records.Boss;
 import com.feralenterprises.trashpanda.store.Records.Character;
+import com.feralenterprises.trashpanda.store.Records.Drop;
+import com.feralenterprises.trashpanda.store.Records.Past;
+import com.feralenterprises.trashpanda.store.Records.Session;
 import com.feralenterprises.trashpanda.store.Records.UniqueSnapshot;
 import com.google.gson.Gson;
 import java.time.Instant;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
@@ -24,6 +29,7 @@ public final class LootHistory
 	{
 		String type;
 		String name;
+		int kills;
 		com.google.gson.JsonElement last;
 		int[] drops;
 	}
@@ -44,8 +50,8 @@ public final class LootHistory
 			{
 				continue;
 			}
-			Entry entry;
-			long through;
+			final Entry entry;
+			final long through;
 			try
 			{
 				String raw = read.apply(key);
@@ -69,6 +75,7 @@ public final class LootHistory
 			{
 				continue;
 			}
+			table.find(source).ifPresent(e -> whole(data, e.getEncounter(), key, entry, through, changed));
 			for (int i = 0; i < entry.drops.length; i += 2)
 			{
 				int id = entry.drops[i];
@@ -101,6 +108,66 @@ public final class LootHistory
 			}
 		}
 		return changed.size();
+	}
+
+	/** Kills and every item. RuneLite keeps running totals, so the newest reading replaces the one before. */
+	private static void whole(Character data, String encounter, String key, Entry entry, long through, Set<String> changed)
+	{
+		if (entry.kills <= 0)
+		{
+			return;
+		}
+		Boss boss = data.boss(encounter);
+		if (boss.getPast() == null)
+		{
+			boss.setPast(new HashMap<>());
+		}
+		Past before = boss.getPast().get(key);
+		// A cleared Loot Tracker starts again from nothing. Keep what was already read.
+		if (before != null && (through <= before.getTime() || entry.kills < before.getKills()))
+		{
+			return;
+		}
+		Map<Integer, Long> items = new HashMap<>();
+		for (int i = 0; i < entry.drops.length; i += 2)
+		{
+			if (entry.drops[i] > 0 && entry.drops[i + 1] > 0)
+			{
+				items.merge(entry.drops[i], (long) entry.drops[i + 1], Long::sum);
+			}
+		}
+		boss.getPast().put(key, new Past(entry.kills, through, items, boss.getTrackedKills()));
+		if (before == null || entry.kills > before.getKills())
+		{
+			changed.add(encounter);
+		}
+		renumber(data, boss);
+	}
+
+	/** Drops seen while the plugin only had its own count to go by get the lifetime number they really came at. */
+	private static void renumber(Character data, Boss boss)
+	{
+		int earlier = boss.kc() - boss.getTrackedKills();
+		if (!boss.kcFromPast() || earlier <= 0)
+		{
+			return;
+		}
+		boss.getDrops().forEach(d -> renumber(d, boss, earlier));
+		if (data.getOpen() != null)
+		{
+			data.getOpen().getDrops().forEach(d -> renumber(d, boss, earlier));
+		}
+		data.getSessions().forEach(s -> s.getDrops().forEach(d -> renumber(d, boss, earlier)));
+	}
+
+	/** The same drop is listed by its boss and its trip. Once it has its real number, a second look changes nothing. */
+	private static void renumber(Drop d, Boss boss, int earlier)
+	{
+		if (!d.isManual() && d.getObservedKill() > 0 && d.getKc() == d.getObservedKill()
+			&& boss.getEncounter().equals(d.getEncounter()))
+		{
+			d.setKc(d.getObservedKill() + earlier);
+		}
 	}
 
 	private static long stamp(com.google.gson.JsonElement last)

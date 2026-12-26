@@ -132,9 +132,12 @@ public final class CollectionLog
 			{
 				encounters.add(e.get());
 				Boss b = data.boss(e.get().getEncounter());
-				if (kc.getValue() > b.getLogKc())
+				// A stale page must not shift the lifetime KC anchor past newer observed kills.
+				int observedSince = Math.max(0, b.getTrackedKills() - b.getKillsAtLogRead());
+				if (kc.getValue() > b.getLogKc() && (b.getLogKc() < 0 || kc.getValue() >= b.getLogKc() + observedSince))
 				{
 					b.setLogKc(kc.getValue());
+					b.setKillsAtLogRead(b.getTrackedKills());
 					kcChanges++;
 					changed = true;
 				}
@@ -191,7 +194,6 @@ public final class CollectionLog
 			}
 			b.setLogged(next);
 			b.setLogRead(now);
-			b.setKillsAtLogRead(b.getTrackedKills());
 			if (encounters.size() == 1)
 			{
 				changed |= b.getLogObtained() != page.getObtainedSlots();

@@ -51,6 +51,50 @@ public final class PotionDoses
         return m.matches() ? new Vial(m.group(1), Integer.parseInt(m.group(2))) : null;
     }
 
+    /** Repacking the same liquid into other strengths is neither production nor consumption.
+     * Match each family separately so an unrelated sip or a genuine product survives the update. */
+    public static void removeDecants(Map<Integer, Long> delta, IntFunction<Vial> identify)
+    {
+        if (delta.size() < 2 || delta.values().stream().noneMatch(q -> q < 0)
+            || delta.values().stream().noneMatch(q -> q > 0))
+        {
+            return;
+        }
+        Map<Integer, Vial> vials = new HashMap<>();
+        Map<String, Long> balance = new HashMap<>();
+        delta.forEach((id, amount) ->
+        {
+            Vial vial = identify.apply(id);
+            if (vial != null)
+            {
+                vials.put(id, vial);
+                balance.merge(vial.family, amount * vial.doses, Long::sum);
+            }
+        });
+        long bottles = 0;
+        for (Map.Entry<Integer, Vial> entry : vials.entrySet())
+        {
+            if (balance.get(entry.getValue().family) == 0L)
+            {
+                bottles += delta.remove(entry.getKey());
+            }
+        }
+        // Extra vials are returned when combining potions and used when splitting them.
+        long empty = delta.getOrDefault(EMPTY_VIAL, 0L);
+        if ((empty > 0 && bottles < 0) || (empty < 0 && bottles > 0))
+        {
+            long left = empty > 0 ? Math.max(0, empty + bottles) : Math.min(0, empty + bottles);
+            if (left == 0)
+            {
+                delta.remove(EMPTY_VIAL);
+            }
+            else
+            {
+                delta.put(EMPTY_VIAL, left);
+            }
+        }
+    }
+
     /** Removes drinkable potion variants from a combat inventory delta and returns only evidenced doses used. */
     public static Map<String, Usage> take(Map<Integer, Long> delta, IntFunction<Vial> identify,
         IntToLongFunction price, int lastDoseClicked)

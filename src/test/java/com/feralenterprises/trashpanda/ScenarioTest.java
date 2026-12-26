@@ -54,6 +54,9 @@ public class ScenarioTest
 		Map.entry(ABYSSAL_ASHES, 1500L), Map.entry(BRONZE_AXE, 50L), Map.entry(COINS, 1L));
 
 	/** A simulated player: a clock, the service, and what the game shows. */
+	static final Map<Integer, String> NAMES = Map.of(12900, "Uncharged toxic trident", 12899, "Trident of the swamp",
+		12926, "Toxic blowpipe", 12924, "Toxic blowpipe (empty)");
+
 	static final class Sim
 	{
 		long now = 1_000_000_000L;
@@ -70,7 +73,7 @@ public class ScenarioTest
 
 		Sim(IntFunction<PotionDoses.Vial> identify)
 		{
-			service = new ActivityService(TABLE, id -> PRICE.getOrDefault(id, 10L), id -> "Item " + id,
+			service = new ActivityService(TABLE, id -> PRICE.getOrDefault(id, 10L), id -> NAMES.getOrDefault(id, "Item " + id),
 				new ActivityService.Output()
 				{
 					@Override

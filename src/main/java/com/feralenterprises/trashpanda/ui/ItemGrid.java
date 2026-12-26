@@ -10,9 +10,8 @@ import java.util.stream.Collectors;
 import javax.swing.*;
 import net.runelite.client.game.ItemManager;
 import net.runelite.client.util.AsyncBufferedImage;
-import net.runelite.client.util.ImageUtil;
 
-/** A grid of item icons with quantities, most valuable stack first. */
+/** Items laid out like the bag, most valuable stack first. */
 final class ItemGrid
 {
 	private static final int COLUMNS = 5;
@@ -21,55 +20,25 @@ final class ItemGrid
 	{
 	}
 
-	/** Puts a small version of an item's icon on a label once the image has loaded. */
-	static void smallIcon(ItemManager items, int itemId, JLabel target)
-	{
-		AsyncBufferedImage img = items == null ? null : items.getImage(itemId);
-		if (img == null)
-		{
-			return;
-		}
-		Runnable apply = () -> target.setIcon(new ImageIcon(ImageUtil.resizeImage(img, 18, 16)));
-		img.onLoaded(() -> SwingUtilities.invokeLater(apply));
-		apply.run();
-	}
-
-	/** An item in an inventory-style slot; a received drop glows. */
-	static JComponent slot(ItemManager items, int itemId, Color edge, boolean glow)
-	{
-		JLabel icon = new JLabel()
-		{
-			@Override
-			protected void paintComponent(Graphics g)
-			{
-				Graphics2D g2 = Paint.smooth(g);
-				int s = Math.min(getWidth(), getHeight());
-				Art.draw(g2, glow ? Art.SLOT_GLOW : Art.SLOT, (getWidth() - s) / 2, (getHeight() - s) / 2, s, s);
-				g2.dispose();
-				super.paintComponent(g);
-			}
-		};
-		icon.setHorizontalAlignment(SwingConstants.CENTER);
-		icon.setPreferredSize(new Dimension(40, 40));
-		AsyncBufferedImage img = items == null ? null : items.getImage(itemId);
-		if (img != null)
-		{
-			img.addTo(icon);
-		}
-		return icon;
-	}
-
-	/** A label drawn on a dark stone plaque, like an inventory slot. */
+	/** An item as it lies in the bag. */
 	private static JLabel slotLabel()
 	{
 		return new JLabel()
 		{
+			@Override public JToolTip createToolTip()
+			{
+				return new Tip(this);
+			}
+
 			@Override
 			protected void paintComponent(Graphics g)
 			{
-				int s = Math.min(getWidth(), getHeight());
-				Art.draw((Graphics2D) g, Art.SLOT, (getWidth() - s) / 2, (getHeight() - s) / 2, s, s);
-				super.paintComponent(g);
+				Icon sprite = getIcon();
+				if (sprite == null) return;
+				Graphics2D g2 = Kit.brush(g);
+				sprite.paintIcon(this, g2, (getWidth() - sprite.getIconWidth()) / 2, (getHeight() - sprite.getIconHeight()) / 2);
+				if (hasFocus()) Kit.ring(g2, 1, 1, getWidth() - 2, getHeight() - 2);
+				g2.dispose();
 			}
 		};
 	}
@@ -90,13 +59,13 @@ final class ItemGrid
 			.limit(max)
 			.collect(Collectors.toList());
 		int rowsNeeded = Math.max(1, (top.size() + COLUMNS - 1) / COLUMNS);
-		JPanel grid = new JPanel(new GridLayout(rowsNeeded, COLUMNS, 2, 2));
+		JPanel grid = new JPanel(new GridLayout(rowsNeeded, COLUMNS, 0, 2));
 		grid.setOpaque(false);
 		for (Map.Entry<Integer, Long> e : top)
 		{
 			JLabel icon = slotLabel();
 			icon.setHorizontalAlignment(SwingConstants.CENTER);
-			icon.setPreferredSize(new Dimension(38, 38));
+			icon.setPreferredSize(new Dimension(36, 34));
 			long q = e.getValue();
 			AsyncBufferedImage img = items == null ? null
 				: items.getImage(e.getKey(), (int) Math.min(Integer.MAX_VALUE, q), q > 1);
@@ -106,6 +75,7 @@ final class ItemGrid
 			}
 			String name = names.getOrDefault(e.getKey(), "Item");
 			icon.setToolTipText(name + " × " + Ui.exact(q) + " (" + (values.get(e.getKey()) < 0 ? "price unavailable" : Ui.gp(worth.applyAsLong(e))) + ")");
+			Ui.clickable(icon, () -> Wiki.open(e.getKey(), names.getOrDefault(e.getKey(), "")));
 			grid.add(icon);
 		}
 		for (int i = top.size(); i < rowsNeeded * COLUMNS; i++)

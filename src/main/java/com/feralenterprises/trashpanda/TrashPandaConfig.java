@@ -11,17 +11,6 @@ public interface TrashPandaConfig extends Config
 {
 	String GROUP = "trashpandaactivity";
 
-	@ConfigItem(
-		keyName = "showOverlay",
-		name = "Show overlay",
-		description = "Show the current activity and its rates on the game screen",
-		position = 1
-	)
-	default boolean showOverlay()
-	{
-		return true;
-	}
-
 	@Range(min = 1, max = 60)
 	@Units(Units.MINUTES)
 	@ConfigItem(
@@ -53,7 +42,7 @@ public interface TrashPandaConfig extends Config
 	@ConfigItem(
 		keyName = "minimumMinutes",
 		name = "Shortest saved session",
-		description = "Sessions shorter than this are not saved to history, unless they have kills or drops",
+		description = "Sessions shorter than this are not saved to history, unless they have kills, notable drops, laps or completions",
 		position = 4
 	)
 	default int minimumMinutes()
@@ -79,6 +68,39 @@ public interface TrashPandaConfig extends Config
 		position = 7
 	)
 	default boolean logMessages()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "effects",
+		name = "Boss effects",
+		description = "Moving scenery, bosses and XP drops in the panel",
+		position = 8
+	)
+	default boolean effects()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "chatbox",
+		name = "Trip messages",
+		description = "The box at the bottom of the panel that sums up your trip",
+		position = 10
+	)
+	default boolean chatbox()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "clickSound",
+		name = "Click sound",
+		description = "The game's own click when a button in the panel is pressed, at your volume",
+		position = 9
+	)
+	default boolean clickSound()
 	{
 		return true;
 	}

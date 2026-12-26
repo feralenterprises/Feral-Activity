@@ -14,6 +14,10 @@ public enum Presentation
 		{
 			return BOSS;
 		}
+		if (s.getKey() != null && s.getKey().startsWith("activity:") && !s.getCounts().isEmpty())
+		{
+			return MINIGAME;
+		}
 		if (s.getKind() == Kind.COMBAT)
 		{
 			return s.getSlayerLeft() >= 0 && s.getXp().containsKey("Slayer") ? SLAYER : COMBAT;
