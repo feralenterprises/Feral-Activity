@@ -1,8 +1,8 @@
-# Feral Activity 1.2.2 | Windows playtest
+# Feral Activity
 
 Feral Activity tracks your live session, boss drops and per-character history. It runs independently of Feral Gear and keeps its existing plugin ID and character files.
 
-Extract the entire folder, close other RuneLite clients and double-click **PLAY-FERAL-ACTIVITY.cmd**. **BUILD-FERAL-ACTIVITY.cmd** runs tests and checks registration without opening the game. The first run can download Java 11, Gradle 8.10 and RuneLite 1.13.10. The Duo package can launch both plugins in one client.
+Once approved and published, Feral Activity will be available through RuneLite's Plugin Hub. Open the Plugin Hub from the RuneLite configuration panel and search for **Feral Activity**. No separate installer is required.
 
 ## Changes in 1.2.2
 
